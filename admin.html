@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ניהול · צידה לדרך</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--g:#2D6A4F;--gd:#1F4D3A;--bg:#F4F1E8;--card:#fff;--gold:#C9A24B;--tx:#2F2A24;--soft:#E9EEE6;--line:#DDE3D8;--mut:#6B665E;--bad:#B5483A}
+@media (prefers-color-scheme:dark){:root{--g:#7FB894;--gd:#9BC7A8;--bg:#161C18;--card:#212A24;--tx:#ECE6D8;--soft:#2B372F;--line:#34423A;--mut:#A9A596;--bad:#E08A7C}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Heebo,system-ui,Arial,sans-serif;padding:0 14px 40px}
+.w{max-width:720px;margin:0 auto}
+.top{position:sticky;top:0;z-index:2000;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+h1{color:var(--gd);margin:0;font-size:22px}h3{margin:0 0 8px;color:var(--gd)}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card.open{border-color:var(--g);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){.g2{grid-template-columns:1fr}}
+button,.b{display:inline-block;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:500;cursor:pointer;background:var(--soft);color:var(--gd);text-decoration:none;margin:6px 0 0 6px;min-height:42px}
+.p{background:var(--g);color:#fff}.o{background:var(--gold);color:#3B2F25;font-weight:700}.r{background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
+.tabs{display:flex;gap:6px;margin:8px 0 8px;flex-wrap:wrap}.tabs button{margin:0}.tabs button[aria-pressed=true]{background:var(--g);color:#fff}
+.m{font-size:13px;color:var(--mut)}.err{color:var(--bad);font-weight:700;margin:8px 0}.ok{color:var(--g);font-weight:700;margin:8px 0}
+.rw{display:flex;gap:12px;align-items:flex-start}.ri{flex:1;min-width:0}.ri b{font-size:17px}
+.th{width:60px;height:60px;border-radius:10px;object-fit:cover;flex:none;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:26px}
+.ac{margin-top:4px}.ac button{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:var(--soft);color:var(--gd);border-radius:999px;padding:4px 12px;font-size:14px;margin:0;min-height:0;border:1.5px solid transparent}.chip.sm{font-size:12px;padding:1px 9px}
+.chip.on{background:var(--g);color:#fff}.chip.on b{cursor:pointer;margin-inline-start:4px}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;background:var(--soft);margin-top:4px}.badge.published{background:var(--g);color:#fff}.badge.rejected{background:var(--bad);color:#fff}
+.map{height:280px;border-radius:12px;margin:8px 0;isolation:isolate;border:1px solid var(--line)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:14px}
+img.pv{max-width:100%;max-height:140px;border-radius:10px;margin-top:6px}
+</style></head><body><div class="w" id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="config.js"></script>
+<script>
+const LS='zeida-admin';let cfg={},tok=null,rows=[],view='pending',q='',openId=null,draft=null,msg='';
+try{cfg=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+if(window.ZEIDA&&ZEIDA.key&&!/PASTE/.test(ZEIDA.key))cfg={url:ZEIDA.url,key:ZEIDA.key};
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='on')for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f);else if(x==='class')e.className=v;else e.setAttribute(x,v)}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e};
+const app=document.getElementById('app');const show=(...n)=>{app.replaceChildren(...n.flat())};
+const api=async(p,o={})=>{const r=await fetch(cfg.url+'/rest/v1/'+p,{...o,headers:{apikey:cfg.key,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=representation'}});if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json()};
+const head=()=>[el('div',{class:'top'},el('h1',{},'ניהול · צידה לדרך')),msg&&el('div',{class:msg.startsWith('✓')?'ok':'err'},msg)];
+const HE={water:'מים',kids:'ילדים',couple:'זוגי',view:'נוף',picnic:'פיקניק',walk:'הליכה',gem:'פינת חמד',eu:'כמו באירופה'},EN=Object.fromEntries(Object.entries(HE).map(([a,b])=>[b,a]));
+const he=t=>HE[t]||t,en=t=>EN[t]||t;
+const SUG=['מים','ילדים','זוגי','נוף','פיקניק','הליכה','פינת חמד','כמו באירופה','מעיין','מפל','חוף','צל','חניה','נגיש לעגלות','אופניים'];
+const known=()=>[...new Set([...SUG,...rows.flatMap(r=>(r.tags||[]).map(he))])];
+const TYPES=[['water','מים'],['green','ירוק'],['view','נוף'],['sea','ים'],['desert','מדבר']],ST={pending:'ממתין',published:'מפורסם',rejected:'נדחה'};
+function setup(){const u=el('input',{placeholder:'https://abcdefg.supabase.co',dir:'ltr'}),k=el('input',{placeholder:'sb_publishable_...',dir:'ltr'});
+show(head(),el('div',{class:'card'},el('h3',{},'הגדרה חד-פעמית'),el('p',{class:'m'},'הדבק את כתובת הפרויקט ואת המפתח הציבורי (publishable בלבד, לא הסודי!). הם נשמרים רק בדפדפן הזה.'),el('label',{},'כתובת הפרויקט'),u,el('label',{},'המפתח הציבורי'),k,
+el('button',{class:'p',on:{click(){const url=u.value.trim().replace(/\/+$/,''),key=k.value.trim();
+if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url)){msg='הכתובת צריכה להיות בצורה https://משהו.supabase.co';return setup()}
+if(!key.startsWith('sb_publishable_')&&!key.startsWith('eyJ')){msg='זה צריך להיות המפתח הציבורי (publishable)';return setup()}
+cfg={url,key};localStorage.setItem(LS,JSON.stringify(cfg));msg='';login()}}},'שמירה')))}
+function login(){const e=el('input',{type:'email',dir:'ltr',autocomplete:'username'}),p=el('input',{type:'password',autocomplete:'current-password'});
+const go=async()=>{try{const r=await fetch(cfg.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json'},body:JSON.stringify({email:e.value.trim(),password:p.value})});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||'פרטים שגויים');tok=j.access_token;msg='';await load()}catch(x){msg=x.message;login()}};
+p.addEventListener('keydown',ev=>{if(ev.key==='Enter')go()});
+show(head(),el('div',{class:'card'},el('h3',{},'כניסה'),el('label',{},'מייל'),e,el('label',{},'סיסמה'),p,el('button',{class:'p',on:{click:go}},'כניסה'),el('button',{on:{click(){localStorage.removeItem(LS);cfg={};setup()}}},'שינוי הגדרות')))}
+async function load(){try{rows=await api('places?select=*&order=score.desc,id.desc&limit=2000');draw()}catch(x){msg='שגיאה בטעינה: '+x.message;login()}}
+function upl(f,r){const st=el('div',{class:'m'}),fi=el('input',{type:'file',accept:'image/*'});
+fi.addEventListener('change',async()=>{const file=fi.files[0];if(!file)return;st.textContent='מעלה...';
+try{const bmp=await createImageBitmap(file);const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*sc);cv.height=Math.round(bmp.height*sc);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));const name='p'+(r.id||'new')+'-'+Date.now()+'.jpg';
+const res=await fetch(cfg.url+'/storage/v1/object/photos/'+name,{method:'POST',headers:{apikey:cfg.key,Authorization:'Bearer '+tok,'Content-Type':'image/jpeg'},body:blob});
+if(!res.ok)throw new Error(await res.text());f.image_url.value=cfg.url+'/storage/v1/object/public/photos/'+name;f.image_credit.value='התמונה שלי';st.textContent='הועלה. לחץ שמירה או פרסום.'}catch(x){st.textContent='שגיאה: '+x.message}});
+return el('div',{},el('label',{},'או העלאת תמונה מהמחשב'),fi,st)}
+function tagEd(init){let t=[...init];const box=el('div'),inp=el('input',{placeholder:'תגית חדשה, ואז Enter'});
+const add=v=>{v=v.trim();if(v&&!t.includes(v))t.push(v);inp.value='';rend()};
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();add(inp.value.replace(',',''));inp.focus()}});
+const rend=()=>box.replaceChildren(el('div',{class:'chips'},t.map(x=>el('span',{class:'chip on'},x,el('b',{on:{click(){t=t.filter(y=>y!==x);rend()}}},' ✕')))),inp,el('button',{on:{click:()=>add(inp.value)}},'הוספה'),el('div',{class:'m'},'או לחצו על תגית קיימת:'),el('div',{class:'chips'},known().filter(x=>!t.includes(x)).map(x=>el('button',{class:'chip',on:{click(){add(x)}}},x))));
+rend();return{node:box,get:()=>{if(inp.value.trim())add(inp.value);return t}}}
+function picker(f,r){const mp=el('div',{class:'map'}),sq=el('input',{placeholder:'חפשו מקום בשם (למשל: עין חמד) ולחצו Enter'}),res=el('div',{class:'chips'}),info=el('div',{class:'m'},'לחצו על המפה כדי לסמן את המקום, או חפשו בשם.');let M=null,mk=null;
+const put=(la,lo,z)=>{la=+la;lo=+lo;f.lat.value=la.toFixed(5);f.lon.value=lo.toFixed(5);if(!mk){mk=L.marker([la,lo],{draggable:true}).addTo(M);mk.on('dragend',()=>{const p=mk.getLatLng();put(p.lat,p.lng)})}else mk.setLatLng([la,lo]);if(z)M.setView([la,lo],z);info.textContent='✓ המקום סומן במפה. אפשר לגרור את הסמן לדיוק.'};
+setTimeout(()=>{if(typeof L==='undefined'){info.textContent='המפה לא נטענה. אפשר למלא קווי אורך ורוחב ב"מתקדם".';return}
+M=L.map(mp).setView(r.lat?[r.lat,r.lon]:[31.8,35.0],r.lat?14:8);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(M);M.on('click',e=>put(e.latlng.lat,e.latlng.lng));if(r.lat&&r.lon)put(r.lat,r.lon);
+const sync=()=>{if(+f.lat.value&&+f.lon.value)put(f.lat.value,f.lon.value,14)};f.lat.addEventListener('change',sync);f.lon.addEventListener('change',sync)},0);
+sq.addEventListener('keydown',async e=>{if(e.key!=='Enter')return;e.preventDefault();info.textContent='מחפש…';res.replaceChildren();
+try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=il&accept-language=he&q='+encodeURIComponent(sq.value))).json();info.textContent=j.length?'בחרו תוצאה:':'לא נמצא. אפשר ללחוץ ישר על המפה.';
+res.replaceChildren(...j.map(x=>el('button',{class:'chip',on:{click(){put(x.lat,x.lon,15);res.replaceChildren()}}},x.display_name.split(',').slice(0,3).join(','))))}catch(x){info.textContent='החיפוש לא זמין. לחצו על המפה.'}});
+return el('div',{},el('label',{},'מיקום על המפה'),sq,res,info,mp)}
+function form(r){const f={};const inp=(k,l,t='text')=>{f[k]=el('input',{type:t,value:r[k]??''});return[el('label',{},l),f[k]]};
+f.type=el('select',{},TYPES.map(([v,t])=>el('option',{value:v,...(r.type===v?{selected:''}:{})},t)));
+f.description=el('textarea',{rows:'3'});f.description.value=r.description||'';
+f.lat=el('input',{type:'number',step:'any',value:r.lat??''});f.lon=el('input',{type:'number',step:'any',value:r.lon??''});
+const tg=tagEd((r.tags||[]).map(he));
+const read=()=>({name:f.name.value.trim(),region:f.region.value.trim()||null,type:f.type.value,tags:tg.get().map(en),description:f.description.value.trim()||null,tip:f.tip.value.trim()||null,drive_min:+f.drive_min.value||null,duration:f.duration.value.trim()||null,difficulty:Math.min(3,Math.max(1,+f.difficulty.value||1)),image_url:f.image_url.value.trim()||null,image_credit:f.image_credit.value.trim()||null,lat:+f.lat.value,lon:+f.lon.value});
+const save=async st=>{try{const b=read();if(!b.name)throw new Error('חובה למלא שם');if(!b.lat||!b.lon)throw new Error('חובה לסמן את המקום על המפה');b.status=st||r.status;let res;
+if(r.id){res=await api('places?id=eq.'+r.id,{method:'PATCH',body:JSON.stringify(b)});Object.assign(r,res[0])}else{b.source='manual';b.source_id='manual-'+Date.now();res=await api('places',{method:'POST',body:JSON.stringify(b)});rows.unshift(res[0]);draft=null}
+view=b.status;openId=null;q='';msg='✓ נשמר';draw()}catch(x){msg=x.message;draw()}};
+return el('div',{},el('hr',{style:'border:0;border-top:1px solid var(--line);margin:12px 0'}),r.image_url&&el('img',{class:'pv',src:r.image_url,referrerpolicy:'no-referrer',alt:''}),
+inp('name','שם המקום'),el('div',{class:'g2'},el('div',{},inp('region','אזור')),el('div',{},el('label',{},'סוג'),f.type)),
+picker(f,r),el('details',{},el('summary',{},'מתקדם: קווי אורך ורוחב'),el('div',{class:'g2'},el('div',{},el('label',{},'קו רוחב'),f.lat),el('div',{},el('label',{},'קו אורך'),f.lon))),
+el('label',{},'תגיות (אפשר להוסיף כל תגית שרוצים)'),tg.node,el('label',{},'תיאור'),f.description,inp('tip','טיפ'),
+el('div',{class:'g2'},el('div',{},inp('drive_min','דקות נסיעה ממודיעין עילית','number')),el('div',{},inp('duration','משך ביקור'))),
+inp('difficulty','קושי (1 קל עד 3 מאתגר)','number'),inp('image_url','קישור לתמונה'),upl(f,r),inp('image_credit','קרדיט לתמונה'),
+r.source_url&&el('p',{class:'m'},el('a',{href:r.source_url,target:'_blank',rel:'noopener'},'מקור המידע')),
+el('div',{style:'margin-top:10px'},el('button',{class:'p',on:{click:()=>save('published')}},'פרסום'),el('button',{on:{click:()=>save()}},'שמירה'),
+r.id&&r.status!=='rejected'&&el('button',{class:'r',on:{click:()=>save('rejected')}},'דחייה'),
+r.id&&r.status!=='pending'&&el('button',{on:{click:()=>save('pending')}},'החזרה לממתינים'),
+el('button',{on:{click(){openId=null;draft=null;draw()}}},'ביטול')))}
+async function setSt(r,st){try{const res=await api('places?id=eq.'+r.id,{method:'PATCH',body:JSON.stringify({status:st})});Object.assign(r,res[0]);msg='✓ '+ST[st]}catch(x){msg=x.message}draw()}
+function row(r){const open=openId===r.id,ty=(TYPES.find(t=>t[0]===r.type)||[])[1];
+return el('div',{class:'card'+(open?' open':'')},el('div',{class:'rw'},r.image_url?el('img',{class:'th',src:r.image_url,referrerpolicy:'no-referrer',alt:'',on:{error(e){e.target.style.visibility='hidden'}}}):el('div',{class:'th'},'🌿'),
+el('div',{class:'ri'},el('b',{},r.name),el('div',{class:'m'},[r.region,ty].filter(Boolean).join(' · ')),el('div',{class:'chips'},(r.tags||[]).slice(0,6).map(t=>el('span',{class:'chip sm'},he(t)))),q&&el('span',{class:'badge '+r.status},ST[r.status]),
+el('div',{class:'ac'},r.status==='pending'&&el('button',{class:'p',on:{click:()=>setSt(r,'published')}},'פרסום'),r.status==='pending'&&el('button',{class:'r',on:{click:()=>setSt(r,'rejected')}},'דחייה'),r.status==='published'&&el('button',{on:{click:()=>setSt(r,'pending')}},'ביטול פרסום'),r.status==='rejected'&&el('button',{on:{click:()=>setSt(r,'pending')}},'החזרה לממתינים'),el('button',{on:{click(){openId=open?null:r.id;msg='';draw()}}},open?'סגירה':'עריכה')))),open&&form(r))}
+function draw(){const cnt=s=>rows.filter(r=>r.status===s).length;
+const tabs=el('div',{class:'tabs'},[['pending','ממתינים'],['published','מפורסמים'],['rejected','נדחו']].map(([s,t])=>el('button',{'aria-pressed':String(view===s&&!q),on:{click(){view=s;q='';msg='';draw()}}},`${t} (${cnt(s)})`)));
+const s=el('input',{id:'sq',type:'search',placeholder:'חיפוש לפי שם, אזור או תגית (בכל הלשוניות)',value:q});s.addEventListener('input',()=>{q=s.value;const p=s.selectionStart;draw();const n=document.getElementById('sq');n.focus();n.setSelectionRange(p,p)});
+const list=q?rows.filter(r=>[r.name,r.region,r.description,(r.tags||[]).map(he).join(' ')].some(x=>(x||'').includes(q))):rows.filter(r=>r.status===view);
+show(head(),el('div',{class:'bar'},el('button',{class:'o',on:{click(){draft={id:null,status:'pending',tags:[]};openId='new';msg='';draw()}}},'＋ הוספת מקום'),el('span',{class:'m'},'אחרי פרסום, המקום מופיע באתר מיד.')),tabs,s,
+openId==='new'&&draft&&el('div',{class:'card open'},el('h3',{},'מקום חדש'),form(draft)),list.slice(0,40).map(row),list.length>40&&el('p',{class:'m'},`מוצגים 40 מתוך ${list.length}. השתמש בחיפוש.`),!list.length&&el('p',{},q?'לא נמצא כלום.':'אין כאן מקומות.'))}
+cfg.url?login():setup();
+</script></body></html>
