@@ -29,13 +29,19 @@ button,.b{display:inline-block;border:0;border-radius:999px;padding:9px 16px;fon
 .chip.on{background:var(--g);color:#fff}.chip.on b{cursor:pointer;margin-inline-start:4px}
 .badge{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;background:var(--soft);margin-top:4px}.badge.published{background:var(--g);color:#fff}.badge.rejected{background:var(--bad);color:#fff}
 .map{height:280px;border-radius:12px;margin:8px 0;isolation:isolate;border:1px solid var(--line)}
-details{margin-top:10px}.sbx{position:relative}.sbx input{padding-inline-end:52px}.sbt{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);margin:0;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;background:var(--g);color:#fff}summary{cursor:pointer;color:var(--mut);font-size:14px}
+details{margin-top:10px}
+.top{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.card{border:0;border-radius:20px;box-shadow:0 2px 14px rgba(0,0,0,.07)}.card.open{box-shadow:0 0 0 2px var(--g)}.card.scan{opacity:.75}
+.th{width:84px;height:84px;border-radius:16px}
+.tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:4px}.tabs button{white-space:nowrap}
+.live{color:var(--g);font-size:13px;font-weight:500}
+.fab{position:fixed;bottom:22px;inset-inline-start:22px;width:62px;height:62px;border-radius:50%;margin:0;padding:0;font-size:32px;background:var(--gold);color:#3B2F25;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:3000}.sbx{position:relative}.sbx input{padding-inline-end:52px}.sbt{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);margin:0;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;background:var(--g);color:#fff}summary{cursor:pointer;color:var(--mut);font-size:14px}
 img.pv{max-width:100%;max-height:140px;border-radius:10px;margin-top:6px}
 </style></head><body><div class="w" id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="config.js"></script>
 <script>
-const LS='zeida-admin';let cfg={},tok=null,rows=[],view='pending',q='',openId=null,draft=null,msg='',LIM=40,srcF='';
+const LS='zeida-admin';let cfg={},tok=null,rows=[],view='mine',q='',openId=null,draft=null,msg='',LIM=40,srcF='';
 try{cfg=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 if(window.ZEIDA&&ZEIDA.key&&!/PASTE/.test(ZEIDA.key))cfg={url:ZEIDA.url,key:ZEIDA.key};
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='on')for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f);else if(x==='class')e.className=v;else e.setAttribute(x,v)}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e};
@@ -88,7 +94,7 @@ const tg=tagEd((r.tags||[]).map(he));
 const read=()=>({name:f.name.value.trim(),region:f.region.value.trim()||null,type:f.type.value,tags:tg.get().map(en),description:f.description.value.trim()||null,tip:f.tip.value.trim()||null,drive_min:+f.drive_min.value||null,duration:f.duration.value.trim()||null,difficulty:Math.min(3,Math.max(1,+f.difficulty.value||1)),image_url:f.image_url.value.trim()||null,image_credit:f.image_credit.value.trim()||null,...(hasW()?{website:f.website.value.trim()||null}:{}),lat:+f.lat.value,lon:+f.lon.value});
 const save=async st=>{try{const b=read();if(!b.name)throw new Error('חובה למלא שם');if(!b.lat||!b.lon)throw new Error('חובה לסמן את המקום על המפה');b.status=st||r.status;let res;
 if(r.id){res=await api('places?id=eq.'+r.id,{method:'PATCH',body:JSON.stringify(b)});Object.assign(r,res[0])}else{b.source='manual';b.source_id='manual-'+Date.now();res=await api('places',{method:'POST',body:JSON.stringify(b)});rows.unshift(res[0]);draft=null}
-view=b.status;openId=null;q='';msg='✓ נשמר';draw()}catch(x){msg=x.message;draw()}};
+view=b.status==='published'?'mine':b.status==='rejected'?'rejected':'drafts';openId=null;q='';msg='✓ נשמר';draw()}catch(x){msg=x.message;draw()}};
 return el('div',{},el('hr',{style:'border:0;border-top:1px solid var(--line);margin:12px 0'}),r.image_url&&el('img',{class:'pv',src:r.image_url,referrerpolicy:'no-referrer',alt:''}),
 inp('name','שם המקום'),el('div',{class:'g2'},el('div',{},inp('region','אזור')),el('div',{},el('label',{},'סוג'),f.type)),
 picker(f,r),el('details',{},el('summary',{},'מתקדם: קווי אורך ורוחב'),el('div',{class:'g2'},el('div',{},el('label',{},'קו רוחב'),f.lat),el('div',{},el('label',{},'קו אורך'),f.lon))),
@@ -102,7 +108,7 @@ r.id&&r.status!=='pending'&&el('button',{on:{click:()=>save('pending')}},'החז
 el('button',{on:{click(){openId=null;draft=null;draw()}}},'ביטול')))}
 async function setSt(r,st){try{const res=await api('places?id=eq.'+r.id,{method:'PATCH',body:JSON.stringify({status:st})});Object.assign(r,res[0]);msg='✓ '+ST[st]}catch(x){msg=x.message}draw()}
 function row(r){const open=openId===r.id,ty=(TYPES.find(t=>t[0]===r.type)||[])[1];
-return el('div',{class:'card'+(open?' open':'')},el('div',{class:'rw'},r.image_url?el('img',{class:'th',src:r.image_url,referrerpolicy:'no-referrer',alt:'',on:{error(e){e.target.style.visibility='hidden'}}}):el('div',{class:'th'},'🌿'),
+return el('div',{class:'card'+(open?' open':'')+(r.source!=='manual'&&r.status==='pending'?' scan':'')},el('div',{class:'rw'},r.image_url?el('img',{class:'th',src:r.image_url,referrerpolicy:'no-referrer',alt:'',on:{error(e){e.target.style.visibility='hidden'}}}):el('div',{class:'th'},'🌿'),
 el('div',{class:'ri'},el('b',{},r.name),el('div',{class:'m'},[r.region,ty].filter(Boolean).join(' · ')),el('div',{class:'chips'},(r.tags||[]).slice(0,6).map(t=>el('span',{class:'chip sm'},he(t)))),q&&el('span',{class:'badge '+r.status},ST[r.status]),
 el('div',{class:'ac'},r.status==='pending'&&el('button',{class:'p',on:{click:()=>setSt(r,'published')}},'פרסום'),r.status==='pending'&&el('button',{class:'r',on:{click:()=>setSt(r,'rejected')}},'דחייה'),r.status==='published'&&el('button',{on:{click:()=>setSt(r,'pending')}},'ביטול פרסום'),r.status==='rejected'&&el('button',{on:{click:()=>setSt(r,'pending')}},'החזרה לממתינים'),el('button',{on:{click(){openId=open?null:r.id;msg='';draw()}}},open?'סגירה':'עריכה')))),open&&form(r))}
 async function bulk(t,fn){const hit=rows.filter(r=>(r.tags||[]).map(he).includes(t));try{for(const r of hit){const tags=fn((r.tags||[]).map(he)).map(en);const res=await api('places?id=eq.'+r.id,{method:'PATCH',body:JSON.stringify({tags})});Object.assign(r,res[0])}msg='✓ עודכן ב-'+hit.length+' מקומות'}catch(x){msg=x.message}draw()}
@@ -110,11 +116,15 @@ function tagMgr(){const m={};rows.forEach(r=>(r.tags||[]).forEach(t=>{t=he(t);m[
 return el('div',{},el('p',{class:'m'},'שינוי שם או מחיקה של תגית מתעדכנים בכל המקומות, ובאתר מיד. תגית חדשה נוספת בעריכת מקום.'),Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([t,n])=>el('div',{class:'card'},el('b',{},t),el('span',{class:'m'},' · '+n+' מקומות'),el('div',{},
 el('button',{on:{click(){const nn=prompt('שם חדש לתגית "'+t+'"',t);if(nn&&nn.trim()&&nn.trim()!==t)bulk(t,g=>[...new Set(g.map(x=>x===t?nn.trim():x))])}}},'שינוי שם'),
 el('button',{class:'r',on:{click(){if(confirm('למחוק את התגית "'+t+'" מכל המקומות?'))bulk(t,g=>g.filter(x=>x!==t))}}},'מחיקה')))))}
-function draw(){const cnt=s=>rows.filter(r=>r.status===s).length;
-const tabs=el('div',{class:'tabs'},[['pending','ממתינים'],['published','מפורסמים'],['rejected','נדחו'],['tags','תגיות']].map(([s,t])=>el('button',{'aria-pressed':String(view===s&&!q),on:{click(){view=s;q='';msg='';LIM=40;draw()}}},`${t}${s==='tags'?'':' ('+cnt(s)+')'}`)));
-const sc={};rows.forEach(r=>{const k=r.source||'—';sc[k]=(sc[k]||0)+1});tabs.append(el('select',{style:'width:auto;margin-inline-start:6px',on:{change(e){srcF=e.target.value;LIM=40;draw()}}},el('option',{value:''},'כל המקורות'),Object.entries(sc).map(([k,n])=>el('option',{value:k,...(srcF===k?{selected:''}:{})},(k==='manual'?'ידני':k)+' ('+n+')'))));const s=el('input',{id:'sq',type:'search',placeholder:'חיפוש לפי שם, אזור או תגית (בכל הלשוניות)',value:q});s.addEventListener('input',()=>{q=s.value;const p=s.selectionStart;draw();const n=document.getElementById('sq');n.focus();n.setSelectionRange(p,p)});
-let list=q?rows.filter(r=>[r.name,r.region,r.description,(r.tags||[]).map(he).join(' ')].some(x=>(x||'').includes(q))):rows.filter(r=>r.status===view);if(srcF)list=list.filter(r=>(r.source||'—')===srcF);list.sort((x,y)=>((y.source==='manual')-(x.source==='manual'))||(y.id-x.id));
-const tm=view==='tags'&&!q;show(head(),el('div',{class:'bar'},el('button',{class:'o',on:{click(){draft={id:null,status:'pending',tags:[]};openId='new';msg='';draw()}}},'＋ הוספת מקום'),el('span',{class:'m'},'אחרי פרסום, המקום מופיע באתר מיד.')),tabs,el('div',{class:'sbx'},s,el('button',{class:'sbt','aria-label':'חיפוש',on:{click(){s.blur()}}},'🔍')),
-openId==='new'&&draft&&el('div',{class:'card open'},el('h3',{},'מקום חדש'),form(draft)),tm?tagMgr():list.slice(0,LIM).map(row),!tm&&list.length>LIM&&el('button',{on:{click(){LIM+=40;draw()}}},`הצג עוד (${list.length-LIM})`),!tm&&!list.length&&el('p',{},q?'לא נמצא כלום.':'אין כאן מקומות.'))}
+function isScan(r){return r.source!=='manual'&&r.status==='pending'}
+function inView(r,v){return v==='mine'?r.status==='published':v==='drafts'?(r.status==='pending'&&!isScan(r)):v==='scan'?isScan(r):v==='rejected'?r.status==='rejected':false}
+async function archiveAll(){if(!confirm('להעביר את כל ההצעות האוטומטיות לארכיון? אפשר להחזיר אחת-אחת.'))return;try{await api('places?status=eq.pending&or=(source.is.null,source.neq.manual)',{method:'PATCH',body:JSON.stringify({status:'rejected'})});msg='✓ ההצעות הועברו לארכיון';await load()}catch(x){msg=x.message;draw()}}
+const scanBox=()=>el('div',{class:'card'},el('p',{class:'m'},'אלה הצעות שהסורק מצא לבד. הן לא מופיעות באתר, ואפשר להתעלם מהן לגמרי.'),el('button',{class:'r',on:{click:archiveAll}},'העבר את כל ההצעות לארכיון'));
+function draw(){const cnt=s=>rows.filter(r=>inView(r,s)).length;
+const tabs=el('div',{class:'tabs'},[['mine','באתר'],['drafts','טיוטות'],['scan','הצעות אוטומטיות'],['rejected','ארכיון'],['tags','תגיות']].map(([s,t])=>el('button',{'aria-pressed':String(view===s&&!q),on:{click(){view=s;q='';msg='';LIM=s==='scan'?10:40;draw()}}},`${t}${s==='tags'?'':' ('+cnt(s)+')'}`)));
+const s=el('input',{id:'sq',type:'search',placeholder:'חיפוש לפי שם, אזור או תגית (בכל הלשוניות)',value:q});s.addEventListener('input',()=>{q=s.value;const p=s.selectionStart;draw();const n=document.getElementById('sq');n.focus();n.setSelectionRange(p,p)});
+let list=q?rows.filter(r=>[r.name,r.region,r.description,(r.tags||[]).map(he).join(' ')].some(x=>(x||'').includes(q))):rows.filter(r=>inView(r,view));list.sort((x,y)=>((y.source==='manual')-(x.source==='manual'))||(y.id-x.id));
+const tm=view==='tags'&&!q;show(head(),el('div',{class:'bar'},el('span',{class:'live'},'● מחובר לאתר, כל שינוי מתפרסם מיד'),el('a',{class:'b',href:'/',target:'_blank',rel:'noopener'},'צפייה באתר ↗')),tabs,el('div',{class:'sbx'},s,el('button',{class:'sbt','aria-label':'חיפוש',on:{click(){s.blur()}}},'🔍')),
+view==='scan'&&!q&&scanBox(),openId==='new'&&draft&&el('div',{class:'card open'},el('h3',{},'מקום חדש'),form(draft)),tm?tagMgr():list.slice(0,LIM).map(row),!tm&&list.length>LIM&&el('button',{on:{click(){LIM+=40;draw()}}},`הצג עוד (${list.length-LIM})`),el('button',{class:'fab','aria-label':'הוספת מקום',on:{click(){draft={id:null,status:'pending',tags:[]};openId='new';msg='';window.scrollTo(0,0);draw()}}},'＋'),!tm&&!list.length&&el('p',{},q?'לא נמצא כלום.':'אין כאן מקומות.'))}
 cfg.url?login():setup();
 </script></body></html>
