@@ -29,7 +29,7 @@ button,.b{display:inline-block;border:0;border-radius:999px;padding:9px 16px;fon
 .chip.on{background:var(--g);color:#fff}.chip.on b{cursor:pointer;margin-inline-start:4px}
 .badge{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;background:var(--soft);margin-top:4px}.badge.published{background:var(--g);color:#fff}.badge.rejected{background:var(--bad);color:#fff}
 .map{height:280px;border-radius:12px;margin:8px 0;isolation:isolate;border:1px solid var(--line)}
-details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:14px}
+details{margin-top:10px}.sbx{position:relative}.sbx input{padding-inline-end:52px}.sbt{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);margin:0;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;background:var(--g);color:#fff}summary{cursor:pointer;color:var(--mut);font-size:14px}
 img.pv{max-width:100%;max-height:140px;border-radius:10px;margin-top:6px}
 </style></head><body><div class="w" id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -44,9 +44,10 @@ const api=async(p,o={})=>{const r=await fetch(cfg.url+'/rest/v1/'+p,{...o,header
 const head=()=>[el('div',{class:'top'},el('h1',{},'ניהול · צידה לדרך')),msg&&el('div',{class:msg.startsWith('✓')?'ok':'err'},msg)];
 const HE={water:'מים',kids:'ילדים',couple:'זוגי',view:'נוף',picnic:'פיקניק',walk:'הליכה',gem:'פינת חמד',eu:'כמו באירופה'},EN=Object.fromEntries(Object.entries(HE).map(([a,b])=>[b,a]));
 const he=t=>HE[t]||t,en=t=>EN[t]||t;
-const SUG=['מים','ילדים','זוגי','נוף','פיקניק','הליכה','פינת חמד','כמו באירופה','מעיין','מפל','חוף','צל','חניה','נגיש לעגלות','אופניים'];
+const SUG=['מים','ילדים','זוגי','נוף','פיקניק','הליכה','פינת חמד','כמו באירופה','מעיין','מפל','חוף','צל','חניה','נגיש לעגלות','אופניים','כשר','חלבי','בשרי','עם גינה','מתאים לילדים','בתשלום','חינם','מקורה'];
+const hasW=()=>rows.some(x=>'website' in x);
 const known=()=>[...new Set([...SUG,...rows.flatMap(r=>(r.tags||[]).map(he))])];
-const TYPES=[['water','מים'],['green','ירוק'],['view','נוף'],['sea','ים'],['desert','מדבר'],['park','פארק'],['holy','מקום קדוש'],['beach','חוף']],ST={pending:'ממתין',published:'מפורסם',rejected:'נדחה'};
+const TYPES=[['water','מים'],['green','ירוק'],['view','נוף'],['sea','ים'],['desert','מדבר'],['park','פארק'],['holy','מקום קדוש'],['beach','חוף'],['attraction','אטרקציה'],['food','אוכל ומסעדה']],ST={pending:'ממתין',published:'מפורסם',rejected:'נדחה'};
 function setup(){const u=el('input',{placeholder:'https://abcdefg.supabase.co',dir:'ltr'}),k=el('input',{placeholder:'sb_publishable_...',dir:'ltr'});
 show(head(),el('div',{class:'card'},el('h3',{},'הגדרה חד-פעמית'),el('p',{class:'m'},'הדבק את כתובת הפרויקט ואת המפתח הציבורי (publishable בלבד, לא הסודי!). הם נשמרים רק בדפדפן הזה.'),el('label',{},'כתובת הפרויקט'),u,el('label',{},'המפתח הציבורי'),k,
 el('button',{class:'p',on:{click(){const url=u.value.trim().replace(/\/+$/,''),key=k.value.trim();
@@ -70,21 +71,21 @@ const add=v=>{v=v.trim();if(v&&!t.includes(v))t.push(v);inp.value='';rend()};
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();add(inp.value.replace(',',''));inp.focus()}});
 const rend=()=>box.replaceChildren(el('div',{class:'chips'},t.map(x=>el('span',{class:'chip on'},x,el('b',{on:{click(){t=t.filter(y=>y!==x);rend()}}},' ✕')))),inp,el('button',{on:{click:()=>add(inp.value)}},'הוספה'),el('div',{class:'m'},'או לחצו על תגית קיימת:'),el('div',{class:'chips'},known().filter(x=>!t.includes(x)).map(x=>el('button',{class:'chip',on:{click(){add(x)}}},x))));
 rend();return{node:box,get:()=>{if(inp.value.trim())add(inp.value);return t}}}
-function picker(f,r){const mp=el('div',{class:'map'}),sq=el('input',{placeholder:'חפשו מקום בשם (למשל: עין חמד) ולחצו Enter'}),res=el('div',{class:'chips'}),info=el('div',{class:'m'},'לחצו על המפה כדי לסמן את המקום, או חפשו בשם.');let M=null,mk=null;
+function picker(f,r){const mp=el('div',{class:'map'}),sq=el('input',{placeholder:'חפשו מקום בשם (למשל: עין חמד)'}),res=el('div',{class:'chips'}),info=el('div',{class:'m'},'לחצו על המפה כדי לסמן את המקום, או חפשו בשם.');let M=null,mk=null;
 const put=(la,lo,z)=>{la=+la;lo=+lo;f.lat.value=la.toFixed(5);f.lon.value=lo.toFixed(5);if(!mk){mk=L.marker([la,lo],{draggable:true}).addTo(M);mk.on('dragend',()=>{const p=mk.getLatLng();put(p.lat,p.lng)})}else mk.setLatLng([la,lo]);if(z)M.setView([la,lo],z);info.textContent='✓ המקום סומן במפה. אפשר לגרור את הסמן לדיוק.';fetch('https://router.project-osrm.org/route/v1/driving/35.0417,31.9333;'+lo+','+la+'?overview=false').then(x=>x.json()).then(j=>{const d=j.routes&&j.routes[0];if(d&&f.drive_min)f.drive_min.value=Math.max(1,Math.round(d.duration/60))}).catch(()=>{})};
 setTimeout(()=>{if(typeof L==='undefined'){info.textContent='המפה לא נטענה. אפשר למלא קווי אורך ורוחב ב"מתקדם".';return}
 M=L.map(mp).setView(r.lat?[r.lat,r.lon]:[31.8,35.0],r.lat?14:8);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(M);M.on('click',e=>put(e.latlng.lat,e.latlng.lng));if(r.lat&&r.lon)put(r.lat,r.lon);
 const sync=()=>{if(+f.lat.value&&+f.lon.value)put(f.lat.value,f.lon.value,14)};f.lat.addEventListener('change',sync);f.lon.addEventListener('change',sync)},0);
-sq.addEventListener('keydown',async e=>{if(e.key!=='Enter')return;e.preventDefault();info.textContent='מחפש…';res.replaceChildren();
+const runS=async()=>{info.textContent='מחפש…';res.replaceChildren();
 try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=il&accept-language=he&q='+encodeURIComponent(sq.value))).json();info.textContent=j.length?'בחרו תוצאה:':'לא נמצא. אפשר ללחוץ ישר על המפה.';
-res.replaceChildren(...j.map(x=>el('button',{class:'chip',on:{click(){put(x.lat,x.lon,15);res.replaceChildren()}}},x.display_name.split(',').slice(0,3).join(','))))}catch(x){info.textContent='החיפוש לא זמין. לחצו על המפה.'}});
-return el('div',{},el('label',{},'מיקום על המפה'),sq,res,info,mp)}
+res.replaceChildren(...j.map(x=>el('button',{class:'chip',on:{click(){put(x.lat,x.lon,15);res.replaceChildren()}}},x.display_name.split(',').slice(0,3).join(','))))}catch(x){info.textContent='החיפוש לא זמין. לחצו על המפה.'}};sq.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runS()}});
+return el('div',{},el('label',{},'מיקום על המפה'),el('div',{class:'sbx'},sq,el('button',{class:'sbt','aria-label':'חיפוש',on:{click:runS}},'🔍')),res,info,mp)}
 function form(r){const f={};const inp=(k,l,t='text')=>{f[k]=el('input',{type:t,value:r[k]??''});return[el('label',{},l),f[k]]};
 f.type=el('select',{},TYPES.map(([v,t])=>el('option',{value:v,...(r.type===v?{selected:''}:{})},t)));
 f.description=el('textarea',{rows:'3'});f.description.value=r.description||'';
 f.lat=el('input',{type:'number',step:'any',value:r.lat??''});f.lon=el('input',{type:'number',step:'any',value:r.lon??''});
 const tg=tagEd((r.tags||[]).map(he));
-const read=()=>({name:f.name.value.trim(),region:f.region.value.trim()||null,type:f.type.value,tags:tg.get().map(en),description:f.description.value.trim()||null,tip:f.tip.value.trim()||null,drive_min:+f.drive_min.value||null,duration:f.duration.value.trim()||null,difficulty:Math.min(3,Math.max(1,+f.difficulty.value||1)),image_url:f.image_url.value.trim()||null,image_credit:f.image_credit.value.trim()||null,lat:+f.lat.value,lon:+f.lon.value});
+const read=()=>({name:f.name.value.trim(),region:f.region.value.trim()||null,type:f.type.value,tags:tg.get().map(en),description:f.description.value.trim()||null,tip:f.tip.value.trim()||null,drive_min:+f.drive_min.value||null,duration:f.duration.value.trim()||null,difficulty:Math.min(3,Math.max(1,+f.difficulty.value||1)),image_url:f.image_url.value.trim()||null,image_credit:f.image_credit.value.trim()||null,...(hasW()?{website:f.website.value.trim()||null}:{}),lat:+f.lat.value,lon:+f.lon.value});
 const save=async st=>{try{const b=read();if(!b.name)throw new Error('חובה למלא שם');if(!b.lat||!b.lon)throw new Error('חובה לסמן את המקום על המפה');b.status=st||r.status;let res;
 if(r.id){res=await api('places?id=eq.'+r.id,{method:'PATCH',body:JSON.stringify(b)});Object.assign(r,res[0])}else{b.source='manual';b.source_id='manual-'+Date.now();res=await api('places',{method:'POST',body:JSON.stringify(b)});rows.unshift(res[0]);draft=null}
 view=b.status;openId=null;q='';msg='✓ נשמר';draw()}catch(x){msg=x.message;draw()}};
@@ -93,7 +94,7 @@ inp('name','שם המקום'),el('div',{class:'g2'},el('div',{},inp('region','א
 picker(f,r),el('details',{},el('summary',{},'מתקדם: קווי אורך ורוחב'),el('div',{class:'g2'},el('div',{},el('label',{},'קו רוחב'),f.lat),el('div',{},el('label',{},'קו אורך'),f.lon))),
 el('label',{},'תגיות (אפשר להוסיף כל תגית שרוצים)'),tg.node,el('label',{},'תיאור'),f.description,inp('tip','טיפ'),
 el('div',{class:'g2'},el('div',{},inp('drive_min','דקות נסיעה ממודיעין עילית (מתמלא לבד כשמסמנים מקום)','number')),el('div',{},inp('duration','משך ביקור'))),
-inp('difficulty','קושי (1 קל עד 3 מאתגר)','number'),inp('image_url','קישור לתמונה'),upl(f,r),inp('image_credit','קרדיט לתמונה'),
+inp('difficulty','קושי (1 קל עד 3 מאתגר)','number'),hasW()&&inp('website','קישור לאתר המקום או המסעדה (לבדיקת כשרות ושעות)'),inp('image_url','קישור לתמונה'),upl(f,r),inp('image_credit','קרדיט לתמונה'),
 r.source_url&&el('p',{class:'m'},el('a',{href:r.source_url,target:'_blank',rel:'noopener'},'מקור המידע')),
 el('div',{style:'margin-top:10px'},el('button',{class:'p',on:{click:()=>save('published')}},'פרסום'),el('button',{on:{click:()=>save()}},'שמירה'),
 r.id&&r.status!=='rejected'&&el('button',{class:'r',on:{click:()=>save('rejected')}},'דחייה'),
@@ -113,7 +114,7 @@ function draw(){const cnt=s=>rows.filter(r=>r.status===s).length;
 const tabs=el('div',{class:'tabs'},[['pending','ממתינים'],['published','מפורסמים'],['rejected','נדחו'],['tags','תגיות']].map(([s,t])=>el('button',{'aria-pressed':String(view===s&&!q),on:{click(){view=s;q='';msg='';draw()}}},`${t}${s==='tags'?'':' ('+cnt(s)+')'}`)));
 const s=el('input',{id:'sq',type:'search',placeholder:'חיפוש לפי שם, אזור או תגית (בכל הלשוניות)',value:q});s.addEventListener('input',()=>{q=s.value;const p=s.selectionStart;draw();const n=document.getElementById('sq');n.focus();n.setSelectionRange(p,p)});
 const list=q?rows.filter(r=>[r.name,r.region,r.description,(r.tags||[]).map(he).join(' ')].some(x=>(x||'').includes(q))):rows.filter(r=>r.status===view);
-const tm=view==='tags'&&!q;show(head(),el('div',{class:'bar'},el('button',{class:'o',on:{click(){draft={id:null,status:'pending',tags:[]};openId='new';msg='';draw()}}},'＋ הוספת מקום'),el('span',{class:'m'},'אחרי פרסום, המקום מופיע באתר מיד.')),tabs,s,
+const tm=view==='tags'&&!q;show(head(),el('div',{class:'bar'},el('button',{class:'o',on:{click(){draft={id:null,status:'pending',tags:[]};openId='new';msg='';draw()}}},'＋ הוספת מקום'),el('span',{class:'m'},'אחרי פרסום, המקום מופיע באתר מיד.')),tabs,el('div',{class:'sbx'},s,el('button',{class:'sbt','aria-label':'חיפוש',on:{click(){s.blur()}}},'🔍')),
 openId==='new'&&draft&&el('div',{class:'card open'},el('h3',{},'מקום חדש'),form(draft)),tm?tagMgr():list.slice(0,40).map(row),!tm&&list.length>40&&el('p',{class:'m'},`מוצגים 40 מתוך ${list.length}. השתמש בחיפוש.`),!tm&&!list.length&&el('p',{},q?'לא נמצא כלום.':'אין כאן מקומות.'))}
 cfg.url?login():setup();
 </script></body></html>
