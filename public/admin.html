@@ -35,7 +35,7 @@ img.pv{max-width:100%;max-height:140px;border-radius:10px;margin-top:6px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="config.js"></script>
 <script>
-const LS='zeida-admin';let cfg={},tok=null,rows=[],view='pending',q='',openId=null,draft=null,msg='';
+const LS='zeida-admin';let cfg={},tok=null,rows=[],view='pending',q='',openId=null,draft=null,msg='',LIM=40,man=false;
 try{cfg=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 if(window.ZEIDA&&ZEIDA.key&&!/PASTE/.test(ZEIDA.key))cfg={url:ZEIDA.url,key:ZEIDA.key};
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='on')for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f);else if(x==='class')e.className=v;else e.setAttribute(x,v)}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e};
@@ -111,10 +111,10 @@ return el('div',{},el('p',{class:'m'},'שינוי שם או מחיקה של תג
 el('button',{on:{click(){const nn=prompt('שם חדש לתגית "'+t+'"',t);if(nn&&nn.trim()&&nn.trim()!==t)bulk(t,g=>[...new Set(g.map(x=>x===t?nn.trim():x))])}}},'שינוי שם'),
 el('button',{class:'r',on:{click(){if(confirm('למחוק את התגית "'+t+'" מכל המקומות?'))bulk(t,g=>g.filter(x=>x!==t))}}},'מחיקה')))))}
 function draw(){const cnt=s=>rows.filter(r=>r.status===s).length;
-const tabs=el('div',{class:'tabs'},[['pending','ממתינים'],['published','מפורסמים'],['rejected','נדחו'],['tags','תגיות']].map(([s,t])=>el('button',{'aria-pressed':String(view===s&&!q),on:{click(){view=s;q='';msg='';draw()}}},`${t}${s==='tags'?'':' ('+cnt(s)+')'}`)));
-const s=el('input',{id:'sq',type:'search',placeholder:'חיפוש לפי שם, אזור או תגית (בכל הלשוניות)',value:q});s.addEventListener('input',()=>{q=s.value;const p=s.selectionStart;draw();const n=document.getElementById('sq');n.focus();n.setSelectionRange(p,p)});
-const list=q?rows.filter(r=>[r.name,r.region,r.description,(r.tags||[]).map(he).join(' ')].some(x=>(x||'').includes(q))):rows.filter(r=>r.status===view);
+const tabs=el('div',{class:'tabs'},[['pending','ממתינים'],['published','מפורסמים'],['rejected','נדחו'],['tags','תגיות']].map(([s,t])=>el('button',{'aria-pressed':String(view===s&&!q),on:{click(){view=s;q='';msg='';LIM=40;draw()}}},`${t}${s==='tags'?'':' ('+cnt(s)+')'}`)));
+tabs.append(el('button',{'aria-pressed':String(man),on:{click(){man=!man;LIM=40;draw()}}},'רק מה שהוספתי ידנית ('+rows.filter(r=>r.source==='manual').length+')'));const s=el('input',{id:'sq',type:'search',placeholder:'חיפוש לפי שם, אזור או תגית (בכל הלשוניות)',value:q});s.addEventListener('input',()=>{q=s.value;const p=s.selectionStart;draw();const n=document.getElementById('sq');n.focus();n.setSelectionRange(p,p)});
+let list=q?rows.filter(r=>[r.name,r.region,r.description,(r.tags||[]).map(he).join(' ')].some(x=>(x||'').includes(q))):rows.filter(r=>r.status===view);if(man)list=list.filter(r=>r.source==='manual');list.sort((x,y)=>((y.source==='manual')-(x.source==='manual'))||(y.id-x.id));
 const tm=view==='tags'&&!q;show(head(),el('div',{class:'bar'},el('button',{class:'o',on:{click(){draft={id:null,status:'pending',tags:[]};openId='new';msg='';draw()}}},'＋ הוספת מקום'),el('span',{class:'m'},'אחרי פרסום, המקום מופיע באתר מיד.')),tabs,el('div',{class:'sbx'},s,el('button',{class:'sbt','aria-label':'חיפוש',on:{click(){s.blur()}}},'🔍')),
-openId==='new'&&draft&&el('div',{class:'card open'},el('h3',{},'מקום חדש'),form(draft)),tm?tagMgr():list.slice(0,40).map(row),!tm&&list.length>40&&el('p',{class:'m'},`מוצגים 40 מתוך ${list.length}. השתמש בחיפוש.`),!tm&&!list.length&&el('p',{},q?'לא נמצא כלום.':'אין כאן מקומות.'))}
+openId==='new'&&draft&&el('div',{class:'card open'},el('h3',{},'מקום חדש'),form(draft)),tm?tagMgr():list.slice(0,LIM).map(row),!tm&&list.length>LIM&&el('button',{on:{click(){LIM+=40;draw()}}},`הצג עוד (${list.length-LIM})`),!tm&&!list.length&&el('p',{},q?'לא נמצא כלום.':'אין כאן מקומות.'))}
 cfg.url?login():setup();
 </script></body></html>
