@@ -46,7 +46,7 @@ const HE={water:'מים',kids:'ילדים',couple:'זוגי',view:'נוף',picni
 const he=t=>HE[t]||t,en=t=>EN[t]||t;
 const SUG=['מים','ילדים','זוגי','נוף','פיקניק','הליכה','פינת חמד','כמו באירופה','מעיין','מפל','חוף','צל','חניה','נגיש לעגלות','אופניים'];
 const known=()=>[...new Set([...SUG,...rows.flatMap(r=>(r.tags||[]).map(he))])];
-const TYPES=[['water','מים'],['green','ירוק'],['view','נוף'],['sea','ים'],['desert','מדבר']],ST={pending:'ממתין',published:'מפורסם',rejected:'נדחה'};
+const TYPES=[['water','מים'],['green','ירוק'],['view','נוף'],['sea','ים'],['desert','מדבר'],['park','פארק'],['holy','מקום קדוש'],['beach','חוף']],ST={pending:'ממתין',published:'מפורסם',rejected:'נדחה'};
 function setup(){const u=el('input',{placeholder:'https://abcdefg.supabase.co',dir:'ltr'}),k=el('input',{placeholder:'sb_publishable_...',dir:'ltr'});
 show(head(),el('div',{class:'card'},el('h3',{},'הגדרה חד-פעמית'),el('p',{class:'m'},'הדבק את כתובת הפרויקט ואת המפתח הציבורי (publishable בלבד, לא הסודי!). הם נשמרים רק בדפדפן הזה.'),el('label',{},'כתובת הפרויקט'),u,el('label',{},'המפתח הציבורי'),k,
 el('button',{class:'p',on:{click(){const url=u.value.trim().replace(/\/+$/,''),key=k.value.trim();
@@ -71,7 +71,7 @@ inp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDef
 const rend=()=>box.replaceChildren(el('div',{class:'chips'},t.map(x=>el('span',{class:'chip on'},x,el('b',{on:{click(){t=t.filter(y=>y!==x);rend()}}},' ✕')))),inp,el('button',{on:{click:()=>add(inp.value)}},'הוספה'),el('div',{class:'m'},'או לחצו על תגית קיימת:'),el('div',{class:'chips'},known().filter(x=>!t.includes(x)).map(x=>el('button',{class:'chip',on:{click(){add(x)}}},x))));
 rend();return{node:box,get:()=>{if(inp.value.trim())add(inp.value);return t}}}
 function picker(f,r){const mp=el('div',{class:'map'}),sq=el('input',{placeholder:'חפשו מקום בשם (למשל: עין חמד) ולחצו Enter'}),res=el('div',{class:'chips'}),info=el('div',{class:'m'},'לחצו על המפה כדי לסמן את המקום, או חפשו בשם.');let M=null,mk=null;
-const put=(la,lo,z)=>{la=+la;lo=+lo;f.lat.value=la.toFixed(5);f.lon.value=lo.toFixed(5);if(!mk){mk=L.marker([la,lo],{draggable:true}).addTo(M);mk.on('dragend',()=>{const p=mk.getLatLng();put(p.lat,p.lng)})}else mk.setLatLng([la,lo]);if(z)M.setView([la,lo],z);info.textContent='✓ המקום סומן במפה. אפשר לגרור את הסמן לדיוק.'};
+const put=(la,lo,z)=>{la=+la;lo=+lo;f.lat.value=la.toFixed(5);f.lon.value=lo.toFixed(5);if(!mk){mk=L.marker([la,lo],{draggable:true}).addTo(M);mk.on('dragend',()=>{const p=mk.getLatLng();put(p.lat,p.lng)})}else mk.setLatLng([la,lo]);if(z)M.setView([la,lo],z);info.textContent='✓ המקום סומן במפה. אפשר לגרור את הסמן לדיוק.';fetch('https://router.project-osrm.org/route/v1/driving/35.0417,31.9333;'+lo+','+la+'?overview=false').then(x=>x.json()).then(j=>{const d=j.routes&&j.routes[0];if(d&&f.drive_min)f.drive_min.value=Math.max(1,Math.round(d.duration/60))}).catch(()=>{})};
 setTimeout(()=>{if(typeof L==='undefined'){info.textContent='המפה לא נטענה. אפשר למלא קווי אורך ורוחב ב"מתקדם".';return}
 M=L.map(mp).setView(r.lat?[r.lat,r.lon]:[31.8,35.0],r.lat?14:8);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(M);M.on('click',e=>put(e.latlng.lat,e.latlng.lng));if(r.lat&&r.lon)put(r.lat,r.lon);
 const sync=()=>{if(+f.lat.value&&+f.lon.value)put(f.lat.value,f.lon.value,14)};f.lat.addEventListener('change',sync);f.lon.addEventListener('change',sync)},0);
@@ -92,7 +92,7 @@ return el('div',{},el('hr',{style:'border:0;border-top:1px solid var(--line);mar
 inp('name','שם המקום'),el('div',{class:'g2'},el('div',{},inp('region','אזור')),el('div',{},el('label',{},'סוג'),f.type)),
 picker(f,r),el('details',{},el('summary',{},'מתקדם: קווי אורך ורוחב'),el('div',{class:'g2'},el('div',{},el('label',{},'קו רוחב'),f.lat),el('div',{},el('label',{},'קו אורך'),f.lon))),
 el('label',{},'תגיות (אפשר להוסיף כל תגית שרוצים)'),tg.node,el('label',{},'תיאור'),f.description,inp('tip','טיפ'),
-el('div',{class:'g2'},el('div',{},inp('drive_min','דקות נסיעה ממודיעין עילית','number')),el('div',{},inp('duration','משך ביקור'))),
+el('div',{class:'g2'},el('div',{},inp('drive_min','דקות נסיעה ממודיעין עילית (מתמלא לבד כשמסמנים מקום)','number')),el('div',{},inp('duration','משך ביקור'))),
 inp('difficulty','קושי (1 קל עד 3 מאתגר)','number'),inp('image_url','קישור לתמונה'),upl(f,r),inp('image_credit','קרדיט לתמונה'),
 r.source_url&&el('p',{class:'m'},el('a',{href:r.source_url,target:'_blank',rel:'noopener'},'מקור המידע')),
 el('div',{style:'margin-top:10px'},el('button',{class:'p',on:{click:()=>save('published')}},'פרסום'),el('button',{on:{click:()=>save()}},'שמירה'),

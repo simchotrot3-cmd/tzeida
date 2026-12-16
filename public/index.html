@@ -118,13 +118,21 @@ const has=(a,i)=>D[a].includes(P[i].id);
 const flip=(a,i)=>{const k=P[i].id;D[a]=D[a].includes(k)?D[a].filter(x=>x!==k):[...D[a],k];save()};
 const km=(a,b,c,d)=>{const r=x=>x*Math.PI/180,u=r(c-a),v=r(d-b),h=Math.sin(u/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(v/2)**2;return 12742*Math.asin(Math.sqrt(h))};
 const eta=k=>Math.round((k<60?8+k*1.1:74+(k-60)*.85)/5)*5||5;
-const mins=p=>OG.id==='mi'&&p.m?p.m:(p.lat&&p.lon?eta(km(OG.lat,OG.lon,p.lat,p.lon)):p.m||0);
+const tk=p=>OG.lat.toFixed(3)+','+OG.lon.toFixed(3)+'|'+p.id+'|'+(p.lat||0).toFixed(3)+','+(p.lon||0).toFixed(3);
+let TC={};try{TC=JSON.parse(localStorage.getItem('zeida-t')||'{}')}catch(e){}
+const mins=p=>TC[tk(p)]??(p.lat&&p.lon?eta(km(OG.lat,OG.lon,p.lat,p.lon)):p.m||0);
+const catOk=(p,c)=>c.startsWith('t:')?p.t===c.slice(2):p[c];
+let tbusy=0;
+async function refreshTimes(){if(tbusy)return;const need=P.filter(p=>p.lat&&p.lon&&TC[tk(p)]==null);if(!need.length)return;tbusy=1;const o=OG;
+try{for(let x=0;x<need.length;x+=80){const ch=need.slice(x,x+80),co=[o,...ch].map(c=>c.lon+','+c.lat).join(';');const r=await fetch('https://router.project-osrm.org/table/v1/driving/'+co+'?sources=0&annotations=duration');const j=await r.json();if(o!==OG)break;(j.durations[0]||[]).slice(1).forEach((s,k)=>{if(s!=null)TC[tk(ch[k])]=Math.max(1,Math.round(s/60))})}
+localStorage.setItem('zeida-t',JSON.stringify(TC))}catch(e){}
+tbusy=0;if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))draw();if(o!==OG)refreshTimes()}
 const leg=(a,b)=>a.lat&&b.lat?eta(km(a.lat,a.lon,b.lat,b.lon)):20;
 function route(list){let cur=OG,left=list.slice(),out=[];while(left.length){let bi=0,bm=1e9;left.forEach((p,x)=>{const m=cur===OG?mins(p):leg(cur,p);if(m<bm){bm=m;bi=x}});const p=left.splice(bi,1)[0];out.push([p,bm,cur===OG]);cur=p}return{out,back:out.length?mins(cur):0}}
 const allTags=()=>{const m={};P.forEach(p=>p.tg.forEach(t=>m[t]=(m[t]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
 const tagChips=a=>`<div class="ch">${allTags().map(t=>`<button class="c" data-a="${a}" data-v="${t}" aria-pressed="${S.tag===t}">${t}</button>`).join('')}</div>`;
 const ogBtn=()=>`<button class="c og" data-a="og">📍 יוצאים מ: ${E(OG.n)} · שינוי</button>`;
-function art(t){const c={water:['#CFE3EA','#3E7C99'],green:['#D8E8C9','#2D6A4F'],view:['#E9DDB8','#6B8F71'],desert:['#F3DDB0','#C58A4A'],sea:['#CFE8F0','#2B7A9B']}[t]||['#D8E8C9','#2D6A4F'];
+function art(t){const c={water:['#CFE3EA','#3E7C99'],green:['#D8E8C9','#2D6A4F'],view:['#E9DDB8','#6B8F71'],desert:['#F3DDB0','#C58A4A'],sea:['#CFE8F0','#2B7A9B'],park:['#D8EBC4','#3C8D40'],holy:['#EFE3C8','#8A6D3B'],beach:['#FBE8C0','#2B9AB5']}[t]||['#D8E8C9','#2D6A4F'];
 return `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="300" height="130" fill="url(#g${t})"/><circle cx="240" cy="34" r="16" fill="#C9A24B" opacity=".9"/><path d="M0 100 L60 55 L110 90 L170 40 L240 95 L300 70 V130 H0Z" fill="${c[1]}" opacity=".55"/><path d="M0 112 Q75 92 150 112 T300 108 V130 H0Z" fill="${c[1]}"/></svg>`}
 function hits(){return P.map((p,i)=>[p,i]).filter(([p])=>{
 if(S.who==='kids'&&!p.k)return false;if(S.who==='couple'&&!p.c)return false;
@@ -141,7 +149,7 @@ return `<header class="hero"><div class="w"><div class="logo"><span>צידה ל�
 <div class="grid">${h.map(([p,i],x)=>card(p,i,x)).join('')}</div>
 <p class="mut" style="margin-top:28px">זמני הנסיעה הם הערכה, ושעות פתיחה ומחירים כדאי לבדוק באתר המקום או רשות הטבע והגנים לפני היציאה.</p></main>`}
 function home(){const L=(fn,n)=>P.map((p,i)=>[p,i]).filter(([p])=>fn(p)).slice(0,n||99).map(([p,i],x)=>card(p,i,x)).join('');
-const C=[['w','מים ומעיינות','water'],['l','מסלולי הליכה','green'],['v','תצפיות ונופים','view'],['p','פיקניק','green'],['c','יציאה זוגית','sea'],['k','לילדים','desert']];
+const C=[['w','מים ומעיינות','water'],['l','מסלולי הליכה','green'],['v','תצפיות ונופים','view'],['p','פיקניק','green'],['c','יציאה זוגית','sea'],['k','לילדים','desert'],['t:park','פארקים','park'],['t:holy','מקומות קדושים','holy'],['t:beach','חופים','beach']];
 const ph=P.find(p=>p.img);
 return `<header class="hero2">${ph?`<img class="hbg" referrerpolicy="no-referrer" alt="" src="${ph.img}" onerror="this.remove()">`:`<div class="hv0">${art('view')}</div>`}<div class="hv"></div><div class="w hc"><div class="logo"><span>צידה לדרך<i></i></span><button class="c" data-a="theme" style="background:rgba(255,255,255,.18);border-color:transparent;color:#fff">מצב כהה/בהיר</button></div><div class="ht"><span class="kick">טיולים · טבע · פינות חמד</span><h1>כל דרך מתחילה בצידה טובה</h1><p>מעיינות, נחלים ותצפיות בכל הארץ. בחרו מקום ויוצאים.</p><input id="hq" type="search" class="glass" placeholder="חפשו מקום, אזור או תגית ולחצו Enter" aria-label="חיפוש"><div>${ogBtn()}</div></div>${ph&&ph.cr?`<div class="cr">צילום: ${ph.n} · ${ph.cr}</div>`:'<div></div>'}</div></header>
 <div class="stats"><div><b>${P.length}</b>מקומות</div><div><b>${new Set(P.map(p=>p.a)).size}</b>אזורים</div><div><b>${P.filter(p=>p.w).length}</b>עם מים</div></div>
@@ -152,15 +160,15 @@ return `<header class="hero2">${ph?`<img class="hbg" referrerpolicy="no-referrer
 <div class="eu"><h2>כמו באירופה, בלי טיסה</h2><div class="gl"></div><div class="grid">${L(p=>p.eu)}</div></div>
 <h2 class="t">פינות חמד קרובות</h2><div class="gl"></div><div class="grid">${L(p=>p.tg.includes('פינת חמד'))}</div>
 <p class="mut" style="margin-top:28px">זמני הנסיעה הם הערכה, ושעות פתיחה ומחירים כדאי לבדוק באתר המקום לפני היציאה.</p></main>`}
-function mapPage(){return `<main class="w"><h2 class="t" style="padding-top:22px">מפת המקומות</h2><div class="gl"></div><div class="ch" style="margin-bottom:12px">${[['','הכול'],['w','מים'],['v','נוף'],['k','ילדים'],['c','זוגי'],['p','פיקניק'],['l','הליכה']].map(([v,t])=>`<button class="c" data-a="mf" data-v="${v}" aria-pressed="${(S.mf||'')===v}">${t}</button>`).join('')}<button class="c" data-a="loc">המיקום שלי</button></div></main>`}
+function mapPage(){return `<main class="w"><h2 class="t" style="padding-top:22px">מפת המקומות</h2><div class="gl"></div><div class="ch" style="margin-bottom:12px">${[['','הכול'],['w','מים'],['v','נוף'],['k','ילדים'],['c','זוגי'],['p','פיקניק'],['l','הליכה'],['t:park','פארקים'],['t:holy','מקומות קדושים'],['t:beach','חופים']].map(([v,t])=>`<button class="c" data-a="mf" data-v="${v}" aria-pressed="${(S.mf||'')===v}">${t}</button>`).join('')}<button class="c" data-a="loc">המיקום שלי</button></div></main>`}
 let MAP=null,LAYER=null,ME=null;
 function syncMap(){const w=document.getElementById('mapwrap');if(S.tab!=='map'||typeof L==='undefined'){w.hidden=true;return}
 w.hidden=false;if(!MAP){MAP=L.map(w).setView([31.9,35.0],8);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(MAP);LAYER=L.layerGroup().addTo(MAP)}
 MAP.invalidateSize();LAYER.clearLayers();const pts=[];
-P.forEach((p,i)=>{if(!p.lat||!p.lon||(S.mf&&!p[S.mf]))return;pts.push([p.lat,p.lon]);const d=document.createElement('div');d.innerHTML='<b>'+p.n+'</b><br><span>'+p.a+'</span><br>';const b=document.createElement('button');b.textContent='לדף המקום';b.style.cssText='margin-top:6px;padding:6px 12px;border:0;border-radius:999px;background:#1F4D3A;color:#fff;cursor:pointer';b.onclick=()=>{S.open=i;draw()};d.append(b);L.marker([p.lat,p.lon]).addTo(LAYER).bindPopup(d)});
+P.forEach((p,i)=>{if(!p.lat||!p.lon||(S.mf&&!catOk(p,S.mf)))return;pts.push([p.lat,p.lon]);const d=document.createElement('div');d.innerHTML='<b>'+p.n+'</b><br><span>'+p.a+'</span><br>';const b=document.createElement('button');b.textContent='לדף המקום';b.style.cssText='margin-top:6px;padding:6px 12px;border:0;border-radius:999px;background:#1F4D3A;color:#fff;cursor:pointer';b.onclick=()=>{S.open=i;draw()};d.append(b);L.marker([p.lat,p.lon]).addTo(LAYER).bindPopup(d)});
 if(pts.length&&!S.fitted){MAP.fitBounds(pts,{padding:[30,30],maxZoom:11});S.fitted=1}}
 function locate(){if(!navigator.geolocation||!MAP)return;navigator.geolocation.getCurrentPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];if(ME)ME.remove();ME=L.circleMarker(ll,{radius:9}).addTo(MAP);MAP.setView(ll,11)},()=>{})}
-function all(){return `<main class="w"><h2 class="t" style="padding-top:22px">כל המקומות</h2><div class="gl"></div>${(S.cat||S.tag)?'<button class="c" data-a="cat" data-v="" style="margin-bottom:12px">הצג הכל ✕</button>':''}<input type="search" id="sq" placeholder="חפשו מקום, אזור או תגית" value="${E(S.q)}" aria-label="חיפוש"><div style="margin-top:12px">${tagChips('tag')}</div>${ogBtn()}<div class="grid" style="margin-top:16px">${P.map((p,i)=>[p,i]).filter(([p])=>(!S.q||(p.n+p.a+p.s+p.tg.join(' ')).includes(S.q))&&(!S.cat||p[S.cat])&&(!S.tag||p.tg.includes(S.tag))).map(([p,i],x)=>card(p,i,x)).join('')}</div></main>`}
+function all(){return `<main class="w"><h2 class="t" style="padding-top:22px">כל המקומות</h2><div class="gl"></div>${(S.cat||S.tag)?'<button class="c" data-a="cat" data-v="" style="margin-bottom:12px">הצג הכל ✕</button>':''}<input type="search" id="sq" placeholder="חפשו מקום, אזור או תגית" value="${E(S.q)}" aria-label="חיפוש"><div style="margin-top:12px">${tagChips('tag')}</div>${ogBtn()}<div class="grid" style="margin-top:16px">${P.map((p,i)=>[p,i]).filter(([p])=>(!S.q||(p.n+p.a+p.s+p.tg.join(' ')).includes(S.q))&&(!S.cat||catOk(p,S.cat))&&(!S.tag||p.tg.includes(S.tag))).map(([p,i],x)=>card(p,i,x)).join('')}</div></main>`}
 function mine(){const f=P.map((p,i)=>[p,i]).filter(([p])=>D.fav.includes(p.id));
 let tl='';if(f.length){const R=route(f.map(x=>x[0])),tot=R.out.reduce((s,x)=>s+x[1],0)+R.back;
 tl=`<h2 class="t">היום המושלם שלכם</h2><div class="gl"></div><p class="mut">מסודר לפי מסלול קצר, מ${E(OG.n)} ובחזרה. סך הכל נסיעה: כ-${tot} דק׳.</p><div class="tl">${R.out.map(([p,m,first])=>`<div><b>${p.n}</b><div class="mut">נסיעה כ-${m} דק׳ ${first?'מ'+E(OG.n):'מהמקום הקודם'} · ביקור ${p.d}</div></div>`).join('')}<div><b>חזרה הביתה</b><div class="mut">נסיעה כ-${R.back} דק׳</div></div></div><a class="lk l1" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('התוכנית שלנו לטיול: '+R.out.map(x=>x[0].n.replace(/&amp;/g,'&')).join(' ← '))}">שיתוף בוואטסאפ</a>`}
@@ -181,7 +189,7 @@ const hq=document.getElementById('hq');if(hq)hq.onkeydown=e=>{if(e.key==='Enter'
 const n=document.getElementById('nt');if(n)n.oninput=e=>{if(P[S.open]){D.notes[P[S.open].id]=e.target.value;save()}};
 const oq=document.getElementById('ogq');if(oq)oq.onkeydown=e=>{if(e.key!=='Enter')return;S.ogv=oq.value;S.ogm='מחפש…';S.ogr=[];draw();
 fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=il&accept-language=he&q='+encodeURIComponent(S.ogv)).then(r=>r.json()).then(j=>{S.ogr=j;S.ogm=j.length?'':'לא נמצא, נסו ניסוח אחר';draw()}).catch(()=>{S.ogm='החיפוש לא זמין כרגע';draw()})}}
-function setOG(o){OG={id:o.id,n:o.n,lat:o.lat,lon:o.lon};D.origin=OG;save();S.og=false;S.ogr=[];S.ogm='';S.ogv=''}
+function setOG(o){OG={id:o.id,n:o.n,lat:o.lat,lon:o.lon};D.origin=OG;save();S.og=false;S.ogr=[];S.ogm='';S.ogv='';refreshTimes()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.classList.contains('md')&&e.target.closest('[data-stop]'))return;
 const a=el.dataset.a,i=+el.dataset.i;e.stopPropagation();
 if(a==='tab'){S.tab=el.dataset.v;S.cat=null;S.tag=null;window.scrollTo(0,0)}else if(a==='cat'){S.cat=el.dataset.v||null;S.tag=null;S.tab='all';S.q='';window.scrollTo(0,0)}
@@ -202,8 +210,8 @@ const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const U=u=>/^https:\/\//.test(u||'')?E(u):'';
 const fromDB=r=>{const t=r.tags||[],h=x=>t.includes(x)||t.includes(KEY[x])?1:0;return{id:'d'+r.id,tg:t.map(x=>E(KEY[x]||x)),n:E(r.name),a:E(r.region||''),m:r.drive_min||0,t:r.type||'green',w:h('water'),k:h('kids'),c:h('couple'),v:h('view')||(r.type==='view'?1:0),p:h('picnic'),l:h('walk'),e:Math.min(3,Math.max(1,+r.difficulty||1)),d:E(r.duration||'משתנה'),s:E(r.description||'מקום שאושר ידנית. אפשר להוסיף תיאור באזור הניהול.'),tip:E(r.tip||'כדאי לבדוק שעות ותנאים לפני היציאה.'),gem:h('gem'),eu:h('eu'),img:U(r.image_url),cr:E(r.image_credit||''),lat:+r.lat||0,lon:+r.lon||0}};
 const Z=window.ZEIDA||{},live=Z.url&&Z.key&&!/PASTE/.test(Z.key),cols='id,name,region,lat,lon,type,tags,description,tip,drive_min,difficulty,duration,image_url,image_credit';
-(live?fetch(Z.url+'/rest/v1/places?status=eq.published&select='+cols+'&order=id',{headers:{apikey:Z.key}}).then(r=>{if(!r.ok)throw 0;return r.json()}):fetch('data/places.json').then(r=>r.json())).then(j=>{if(Array.isArray(j)&&j.length){P=j.map(fromDB);S.open=null;draw()}}).catch(()=>{});
-draw();
+(live?fetch(Z.url+'/rest/v1/places?status=eq.published&select='+cols+'&order=id',{headers:{apikey:Z.key}}).then(r=>{if(!r.ok)throw 0;return r.json()}):fetch('data/places.json').then(r=>r.json())).then(j=>{if(Array.isArray(j)&&j.length){P=j.map(fromDB);S.open=null;draw();refreshTimes()}}).catch(()=>{});
+draw();refreshTimes();
 </script>
 </body>
 </html>
