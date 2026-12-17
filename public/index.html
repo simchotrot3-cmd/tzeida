@@ -5,132 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>צידה לדרך</title>
 <meta name="claude:search" content="צידה לדרך הוא אתר טיולים משפחתי בעברית: מוצאים מקום ליציאה לפי מי יוצא, מה מתחשק וכמה רחוק נוסעים, מכל נקודת יציאה. יש תגיות, מפה, מועדפים, יומן ביקורים ובונה יום טיול. נראה כמו מגזין טיולים בירוק, שמנת וזהב.">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--g:#1F4D3A;--s:#6B8F71;--bg:#FAF6EC;--card:#fff;--gold:#C9A24B;--tx:#3B2F25;--soft:#E6EDE4;--on:#fff;--sh:0 4px 16px rgba(59,47,37,.12)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--g:#9BC7A8;--bg:#16201B;--card:#1F2C25;--tx:#EFE8D8;--soft:#2A3A31;--on:#16201B;--sh:0 4px 16px rgba(0,0,0,.4)}}
-:root[data-theme=dark]{--g:#9BC7A8;--bg:#16201B;--card:#1F2C25;--tx:#EFE8D8;--soft:#2A3A31;--on:#16201B;--sh:0 4px 16px rgba(0,0,0,.4)}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Heebo,sans-serif;padding:env(safe-area-inset-top,0px) 0 calc(80px + env(safe-area-inset-bottom,0px))}
-h1,h2,h3{font-family:"Frank Ruhl Libre",serif;color:var(--g);margin:0}
-button{font:inherit;cursor:pointer;color:inherit}
-.w{max-width:960px;margin:0 auto;padding:0 18px}
-.hero{background:linear-gradient(160deg,#1F4D3A,#2D6A4F 60%,#6B8F71);color:#fff;padding:22px 0 34px;border-radius:0 0 32px 32px}
-.hero h1{color:#fff;font-size:clamp(32px,7vw,52px);line-height:1.1;margin:14px 0 6px}
-.logo{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:22px;display:flex;justify-content:space-between;align-items:center}
-.logo i{display:block;width:44px;height:2px;background:var(--gold);margin-top:4px}
-.q{background:var(--card);border-radius:20px;padding:16px;margin-top:-22px;box-shadow:var(--sh);position:relative}
-.q h3{font-size:18px;margin:10px 0 8px}.q h3:first-child{margin-top:0}
+:root{--g:#0F4C3A;--t:#2BA89A;--tl:#E4F3F0;--soft:#E4F3F0;--gold:#2BA89A;--bg:#F7FAF8;--card:#fff;--tx:#14211B;--mu:#5C6B63;--ln:#E3EBE7;--on:#fff;--r:20px;--sh:0 1px 2px rgba(15,76,58,.06),0 8px 24px rgba(15,76,58,.06);--ldbg:#F7FAF8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--g:#7FD1BC;--t:#4FC3B0;--tl:#183229;--soft:#183229;--gold:#4FC3B0;--bg:#0E1713;--card:#15211B;--tx:#E8F0EC;--mu:#9DB0A6;--ln:#25352D;--on:#0E1713;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
+:root[data-theme=dark]{--g:#7FD1BC;--t:#4FC3B0;--tl:#183229;--soft:#183229;--gold:#4FC3B0;--bg:#0E1713;--card:#15211B;--tx:#E8F0EC;--mu:#9DB0A6;--ln:#25352D;--on:#0E1713;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Heebo,system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 0 calc(84px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+h1,h2,h3{font-family:Heebo,system-ui,sans-serif;color:var(--g);margin:0;font-weight:700;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
+svg.i{width:20px;height:20px;flex:none}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.mut{font-size:14px;color:var(--mu)}[hidden]{display:none!important}
+.gl{display:none}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--tl),transparent);padding:6px 0 18px;text-align:center}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0 26px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--g)}.brand svg{color:var(--t)}
+.icb{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--g);display:flex;align-items:center;justify-content:center}
+.hero h1{font-size:clamp(30px,6.4vw,50px);line-height:1.15;font-weight:800;max-width:15em;margin:0 auto 12px;text-wrap:balance;overflow-wrap:break-word}
+.hero p{max-width:34em;margin:0 auto 24px;color:var(--mu);font-size:clamp(15px,2.3vw,18px)}
+.search{display:flex;align-items:center;max-width:660px;margin:0 auto;background:var(--card);border:1px solid var(--ln);border-radius:999px;box-shadow:var(--sh);padding:6px;padding-inline-start:22px}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:17px;color:var(--tx);padding:12px 4px;outline:0}
+.search input::placeholder{color:var(--mu)}
+.search:focus-within{border-color:var(--t);box-shadow:0 0 0 3px var(--tl)}
+.go{background:var(--g);color:var(--on);border:0;border-radius:999px;padding:0 22px;min-height:46px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.search .go{width:48px;height:48px;padding:0}
+.meta{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:16px}
+.loc,.lnk{display:inline-flex;align-items:center;gap:6px;background:none;border:0;font-size:14.5px;padding:6px 2px}
+.loc{color:var(--mu)}.loc svg:first-child{color:var(--t)}.loc svg:last-child{width:16px;height:16px}
+.lnk{color:var(--g);font-weight:600}.lnk svg{width:18px;height:18px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--ln);border-radius:999px;padding:3px;margin-top:14px}
+.sg{border:0;background:none;padding:6px 18px;border-radius:999px;font-size:14px;color:var(--mu)}
+.sg[aria-pressed=true]{background:var(--g);color:var(--on);font-weight:600}
+.wx{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--mu);font-size:14px;margin-top:12px;text-align:start}.wx svg{width:18px;height:18px;color:var(--t)}.wx:hover span{text-decoration:underline}
+/* sections */
+.sec{padding:30px 0 4px}.sh2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}.sh2 h2,h2.t{font-size:22px}
+h2.t{margin:26px 0 14px}.note{font-size:13px;color:var(--mu);margin:30px 0 8px}
+.rv{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}.rv.in{opacity:1;transform:none}
+.feat{display:grid;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:var(--sh);cursor:pointer}
+.feat .pic{aspect-ratio:16/10}.ftx{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.ftx h3{font-size:26px;color:var(--tx);line-height:1.2}.eyebrow{color:var(--t);font-weight:700;font-size:13px}
+@media(min-width:800px){.feat{grid-template-columns:1.4fr 1fr}.feat .pic{aspect-ratio:auto;min-height:340px}.ftx{padding:32px}}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 20px 10px;margin:0 -20px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;width:88px;display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;padding:0}
+.cat i{width:60px;height:60px;border-radius:50%;background:var(--tl);color:var(--g);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.cat i svg{width:26px;height:26px}.cat:hover i{background:var(--g);color:var(--on)}.cat span{font-size:13px;line-height:1.3;text-align:center}
+@media(min-width:900px){.cats{justify-content:center;flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0}.cat{width:104px}}
+.tags{margin-bottom:16px}.tags .ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}.tags .c{white-space:nowrap;flex:none}
 .ch{display:flex;flex-wrap:wrap;gap:8px}
-.c{border:2px solid var(--soft);background:var(--soft);color:var(--g);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:500;transition:.15s}
-.c[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--on);transform:scale(1.04)}
-.go{background:var(--gold);color:#3B2F25;border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:18px;min-height:48px;box-shadow:0 4px 0 #9d7b2e;transition:.12s}
-.go:active{transform:translateY(3px);box-shadow:0 1px 0 #9d7b2e}
+.c{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 16px;min-height:40px;font-weight:500;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
+.c svg{width:18px;height:18px}.c[aria-pressed=true]{background:var(--g);color:var(--on);border-color:var(--g)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden;cursor:pointer;transition:.2s;position:relative;animation:up .4s both}
-.card:hover{transform:translateY(-4px)}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
-.card svg{display:block;width:100%;height:130px}.card .b{padding:12px 16px 14px}
-.card h3{font-size:20px}.mut{font-size:14px;opacity:.8}
-.tg{display:inline-block;background:var(--soft);color:var(--g);border-radius:999px;padding:2px 10px;font-size:13px;margin:6px 0 0 6px}
-.tg.gd{background:var(--gold);color:#3B2F25;font-weight:700}
-.hb{position:absolute;top:8px;inset-inline-start:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#1F4D3A;font-size:22px;z-index:2}
-.hb[aria-pressed=true]{background:#C9A24B}
-h2.t{font-size:26px;margin:26px 0 2px}.gl{height:2px;width:48px;background:var(--gold);margin:6px 0 14px}
-.eu{background:var(--g);color:var(--on);border-radius:24px;padding:20px;margin:26px 0}.eu h2{color:var(--on)}
-nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:2px solid var(--gold);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{background:none;border:0;min-height:48px;min-width:64px;font-size:13px;color:var(--tx)}nav button[aria-current=page]{color:var(--g);font-weight:700;border-bottom:3px solid var(--gold)}
-.md{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9;display:flex;align-items:flex-end;justify-content:center;animation:f .2s}
-@keyframes f{from{opacity:0}}
-.sh{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:28px 28px 0 0;animation:up .3s}
-.sh .b{padding:16px 20px 28px}.sh svg{display:block;width:100%;height:170px}
-.fc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.fc div{background:var(--card);border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh)}.fc b{display:block}
-.lk{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:700;min-height:44px}
-.l1{background:var(--g);color:var(--on)}.l2{border:2px solid var(--gold);color:var(--g)}
-textarea,input[type=search]{width:100%;border:2px solid var(--soft);background:var(--card);color:var(--tx);border-radius:14px;padding:12px;font:inherit}
-.st button{background:none;border:0;font-size:28px;color:var(--gold);min-width:44px;min-height:44px}
-.spin{font-family:"Frank Ruhl Libre",serif;font-size:30px;color:var(--g);text-align:center;padding:40px 10px;animation:pop .3s infinite alternate}
-@keyframes pop{to{transform:scale(1.06)}}
-.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cg .card svg{height:90px}.cg h3{font-size:17px}@media(min-width:640px){.cg{grid-template-columns:repeat(3,1fr)}}
-.tl{border-inline-start:3px solid var(--gold);padding-inline-start:16px;margin:14px 8px}.tl div{margin-bottom:14px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.pic{position:relative;height:150px;overflow:hidden}.card .pic svg,.sh .pic svg{height:100%;width:100%;display:block}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .pic img{transform:scale(1.06)}.pic.big{height:230px}
-[hidden]{display:none!important}
-.hero2{position:relative;min-height:78vh;display:flex;color:#fff;border-radius:0 0 36px 36px;overflow:hidden;background:linear-gradient(170deg,#143528,#1F4D3A 55%,#6B8F71)}
-.hero2 .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hv0{position:absolute;inset:0}.hv0 svg{width:100%;height:100%}
-.hv{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,26,.65),rgba(15,35,26,.2) 45%,rgba(15,35,26,.8))}
-.hc{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding-top:22px;padding-bottom:60px}
-.ht h1{color:#fff;font-size:clamp(36px,9vw,64px);line-height:1.08;margin:10px 0}.kick{color:var(--gold);letter-spacing:.12em;font-size:14px;font-weight:700}.ht p{font-size:18px;max-width:520px}
-.glass{background:rgba(255,255,255,.93)!important;color:#3B2F25!important;backdrop-filter:blur(8px);max-width:520px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.stats{display:flex;justify-content:space-around;background:var(--card);margin:-34px auto 0;border-radius:20px;padding:14px;box-shadow:var(--sh);position:relative;max-width:620px;width:calc(100% - 36px)}
-.stats b{display:block;font:900 28px "Frank Ruhl Libre",serif;color:var(--g)}.stats div{text-align:center;font-size:14px}.cr{font-size:12px;opacity:.85}
-#mapwrap{height:calc(100dvh - 240px);min-height:340px;margin:0 18px;border-radius:20px;overflow:hidden;position:relative;z-index:1;isolation:isolate;box-shadow:var(--sh)}
-.og{margin:10px 0 0}
-
-:root{--g:#0F5C4A;--bg:#F5F7F4;--gold:#F2B84B;--soft:#E6EFEA;--sh:0 6px 24px rgba(15,60,50,.10)}
-body{font-family:Heebo,sans-serif}
-h1,h2,h3,.logo,.stats b,.spin{font-family:Heebo,sans-serif;letter-spacing:-.01em}h1,h2,h3{font-weight:800}
-.card{border-radius:24px}.card:hover{transform:translateY(-3px)}.q{border-radius:24px}
-.c{border-radius:14px;font-weight:600}.go{border-radius:16px;box-shadow:none}.go:active{transform:scale(.97);box-shadow:none}
-.tg{border-radius:8px;font-size:12px;padding:2px 9px}.tg.gd{background:#FCEBC3}
-.hero2{min-height:72vh;border-radius:0 0 40px 40px;background:linear-gradient(160deg,#0B3D33,#0F5C4A 55%,#3E9B7A)}
-.hero,.eu{background:linear-gradient(160deg,#0B3D33,#0F5C4A 60%,#3E9B7A)}.kick{letter-spacing:0}
-.ht .og{background:rgba(255,255,255,.22);color:#fff;border-color:transparent;backdrop-filter:blur(6px)}
-nav{inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:0;border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:6px}
-nav button{border-radius:16px}nav button[aria-current=page]{background:var(--soft);border-bottom:0}
-.sh{border-radius:28px 28px 0 0}h2.t{font-size:24px}.gl{background:var(--gold);border-radius:2px}
-
-:root:root:not([data-theme=dark]){--g:#14532D;--bg:#F1F6EC;--soft:#DCEBD6;--gold:#E3A62F;--card:#fff;--tx:#23332A;--on:#fff}
-:root{--r:26px;--ldbg:linear-gradient(160deg,#0B3B20,#14532D 60%,#4C9A6A)}
-body{font-family:Heebo,Heebo,sans-serif}
-h1,h2,h3,.logo,.stats b,.spin,.lt{font-family:'Suez One',Heebo,serif;font-weight:400;letter-spacing:0}
-h2.t{font-size:28px}.card,.q{border-radius:var(--r)}
-.tg{background:hsl(var(--h) 75% 90%);color:hsl(var(--h) 60% 22%);border-radius:999px;font-weight:500;font-size:12.5px;padding:3px 10px}
-:root[data-theme=dark] .tg{background:hsl(var(--h) 35% 24%);color:hsl(var(--h) 70% 85%)}
-.cg{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 18px 22px;margin:0 -18px;scrollbar-width:none}.cg::-webkit-scrollbar{display:none}
-.catc{flex:0 0 136px;scroll-snap-align:start;text-align:center;padding:18px 8px 16px;background:linear-gradient(160deg,var(--soft),var(--card));animation:bob 4.5s ease-in-out infinite;border:1px solid rgba(0,0,0,.05)}
-.catc:hover{transform:scale(1.07) rotate(-2deg);animation-play-state:paused}
-.ci{font-size:44px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}.catc h3{font-size:16px}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.hero2 .hbg{animation:kb 30s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.12)}}
-.sun{animation:sunb 8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes sunb{to{transform:translateY(-14px) scale(1.05)}}
-.dr{animation:drift 30s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(70px)}}
-.wv{animation:wave 6s ease-in-out infinite alternate}@keyframes wave{to{transform:translateX(-60px)}}
-.tw{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{from{opacity:.2}to{opacity:1}}
-.bgp{margin-bottom:14px}.gb{background:rgba(255,255,255,.22);color:#fff;border-color:transparent;backdrop-filter:blur(6px);min-height:38px;padding:6px 14px;font-size:14px;margin:0 0 6px 6px}
-.glass{border-radius:18px!important;padding:15px 18px!important}.ht h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
-#ld{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--ldbg);color:#fff;transition:opacity .7s,visibility .7s}#ld.x{opacity:0;visibility:hidden}
-#ld svg{width:min(260px,70vw)}.pt{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:dw 1.3s ease-out .2s forwards}
-.lsun{fill:#FFD66B;transform-box:fill-box;transform-origin:center;animation:rise 1.2s ease-out both}.pin{fill:#FFD66B;animation:drop .5s cubic-bezier(.3,1.6,.5,1) 1.2s both}
-.lt{font-size:36px;color:#fff;animation:fadein .8s .5s both}
-.lb{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}.lb i{display:block;height:100%;background:#FFD66B;transform-origin:right;transform:scaleX(0);animation:fill 1.6s ease-out forwards}
-@keyframes dw{to{stroke-dashoffset:0}}@keyframes rise{from{transform:translateY(24px);opacity:0}}@keyframes drop{from{transform:translateY(-30px);opacity:0}}@keyframes fadein{from{opacity:0;transform:translateY(8px)}}@keyframes fill{to{transform:scaleX(1)}}
-.rv{opacity:0;transform:translateY(22px);transition:.8s}.rv.in{opacity:1;transform:none}
-.m{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--g)}
-
-:root:root:root{--bg:#0A0F1F;--card:rgba(255,255,255,.07);--tx:#F2F5FF;--g:#7CF2D0;--gold:#FFD36E;--soft:rgba(255,255,255,.1);--on:#0A0F1F;--ldbg:#0A0F1F;--r:26px}
-body{font-family:Rubik,Heebo,sans-serif}h1,h2,h3,.logo,.lt{font-family:Rubik,Heebo,sans-serif;font-weight:800}
-.aur{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#0A0F1F}.aur i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.55;animation:fl 18s ease-in-out infinite alternate}
-.aur i:nth-child(1){background:#2DD4BF;top:-20vmax;right:-15vmax}.aur i:nth-child(2){background:#7C3AED;bottom:-25vmax;left:-20vmax;animation-delay:-6s}.aur i:nth-child(3){background:#F472B6;top:30vh;left:20vw;width:40vmax;height:40vmax;opacity:.35;animation-delay:-11s}
-@keyframes fl{to{transform:translate(8vmax,-6vmax) scale(1.2)}}
-.ah{padding-top:22px}.grad{font-size:clamp(40px,10vw,76px);line-height:1.05;margin:26px 0 10px;background:linear-gradient(100deg,#7CF2D0,#fff,#FFD36E,#F472B6,#7CF2D0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gs 8s linear infinite}@keyframes gs{to{background-position:-300% 0}}
-.glass{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important;backdrop-filter:blur(14px);max-width:560px}.glass::placeholder{color:#cfd6ee}
-.card,.q,.stats{background:rgba(255,255,255,.07);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);box-shadow:none}nav{background:rgba(10,15,31,.7);backdrop-filter:blur(16px)}
-.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}.bt{border-radius:26px;padding:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);cursor:pointer;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:.3s}.bt:hover{transform:translateY(-4px);background:rgba(255,255,255,.14)}
-.bt .ci{font-size:34px}.bt h3{font-size:17px}.bt.big{grid-column:span 2;min-height:240px;padding:0}.bt.big img,.bt.big svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bt.big::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.78))}.btx{position:absolute;z-index:1;inset-inline:18px;bottom:16px;color:#fff}.btx h2{color:#fff;font-size:30px}
-@media(min-width:700px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.bt.big{grid-row:span 2}}
-.dice{animation:rl 3s ease-in-out infinite}@keyframes rl{50%{transform:rotate(25deg) scale(1.15)}}.spin1{animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.orbs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:12px 0 24px}.orb{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;animation:bob 5s ease-in-out infinite}.orb span{font-size:34px}.orb b{font-size:12px;font-weight:500;text-align:center}.orb:hover{background:rgba(124,242,208,.28)}
-.sbx{position:relative;max-width:560px}.sbx input{width:100%;padding-inline-end:56px!important}.sbt{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:var(--gold);color:var(--on);font-size:18px;cursor:pointer;padding:0}.sbt:active{transform:translateY(-50%) scale(.94)}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;height:240px;scrollbar-width:none}.gal img{flex:0 0 88%;height:100%;object-fit:cover;scroll-snap-align:center}.gal img:first-child{margin-inline-start:0}
-.wxb{margin-top:12px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);cursor:pointer}
+/* cards */
+.grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}}
+.more{grid-column:1/-1;text-align:center;padding:6px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);cursor:pointer;transition:transform .2s;position:relative;animation:up .5s both}
+.card:hover{transform:translateY(-2px)}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--tl)}.pic.big{aspect-ratio:16/10}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--t)}.ph svg{width:52px;height:52px;opacity:.75}
+.card .b{padding:14px 16px 16px}.card h3{font-size:18px;color:var(--tx);line-height:1.3}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tgs:empty{display:none}
+.tg{display:inline-block;font-size:12.5px;color:var(--g);background:var(--tl);border-radius:999px;padding:2px 10px}
+.tg.gd{display:block;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.hb{position:absolute;top:12px;inset-inline-start:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(0,0,0,.18);z-index:2}
+.hb svg{width:19px;height:19px}.hb[aria-pressed=true] svg{fill:var(--g)}
+/* guide */
+.q{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin-top:6px}.q h3{font-size:16px;margin:18px 0 10px;color:var(--tx)}.q h3:first-child{margin-top:0}
+.stats{display:none}
+/* inputs */
+input[type=search],textarea{width:100%;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:999px;padding:13px 20px;font:inherit;outline:0}
+textarea{border-radius:16px}input[type=search]:focus,textarea:focus{border-color:var(--t);box-shadow:0 0 0 3px var(--tl)}
+.sbx{position:relative}.sbx input{padding-inline-end:58px}.sbt{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:var(--g);color:var(--on);display:flex;align-items:center;justify-content:center;padding:0}
+/* modal */
+.md{position:fixed;inset:0;background:rgba(10,20,15,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}@keyframes fd{from{opacity:0}}
+.sh{background:var(--bg);width:100%;max-width:680px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;animation:up .3s}
+@media(min-width:700px){.md{align-items:center}.sh{border-radius:24px}}
+.sh .b{padding:18px 22px 28px}.sh h2{font-size:28px;color:var(--tx)}
+.fc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.fc div{background:var(--tl);border-radius:14px;padding:10px;text-align:center}.fc b{display:block;color:var(--g)}
+.lk{display:inline-flex;align-items:center;text-decoration:none;border-radius:999px;padding:0 20px;min-height:44px;font-weight:600}
+.l1{background:var(--g);color:var(--on)}.l2{border:1px solid var(--g);color:var(--g)}
+.st button{background:none;border:0;font-size:26px;color:var(--t);min-width:44px;min-height:44px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;aspect-ratio:16/10;scrollbar-width:none}.gal img{flex:0 0 88%;height:100%;object-fit:cover;scroll-snap-align:center}
+.spin{font-size:26px;font-weight:700;color:var(--g);text-align:center;padding:44px 10px}
+.tl{border-inline-start:2px solid var(--ln);padding-inline-start:18px;margin:14px 8px}.tl>div{margin-bottom:14px;position:relative}.tl>div::before{content:"";position:absolute;inset-inline-start:-24px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--t)}
+#mapwrap{height:calc(100dvh - 230px);min-height:340px;margin:0 20px;border-radius:20px;overflow:hidden;position:relative;z-index:1;isolation:isolate;box-shadow:var(--sh)}
+/* nav */
+nav{position:fixed;bottom:0;inset-inline:0;z-index:20;height:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--card);border-top:1px solid var(--ln);display:flex}
+nav .nb{display:none}
+nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--mu);position:relative}
+nav svg.i{width:23px;height:23px}nav button[aria-current=page]{color:var(--g);font-weight:700}
+nav button[aria-current=page]::after{content:"";position:absolute;top:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--t)}
+@media(min-width:1024px){nav{top:0;bottom:auto;height:64px;padding:0 max(20px,calc((100% - 1160px)/2));gap:4px;border-top:0;border-bottom:1px solid var(--ln)}
+nav .nb{display:block;margin-inline-end:auto;font-weight:800;font-size:20px;color:var(--g)}nav button{flex:0 0 auto;flex-direction:row;gap:8px;font-size:15px;padding:0 16px}nav svg.i{width:20px;height:20px}nav button[aria-current=page]::after{top:auto;bottom:0;left:16px;right:16px;width:auto;height:2px;margin:0;border-radius:2px}
+body{padding-top:64px;padding-bottom:40px}.brand{display:none}.bar{justify-content:flex-end}#mapwrap{height:calc(100dvh - 140px)}}
+/* loader */
+#ld{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);transition:opacity .5s,visibility .5s}#ld.x{opacity:0;visibility:hidden}
+.lt{font-size:28px;font-weight:800;color:var(--g)}.lb{width:120px;height:3px;background:var(--ln);border-radius:3px;overflow:hidden}
+.lb i{display:block;height:100%;background:var(--t);transform-origin:right;transform:scaleX(0);animation:fill 1.4s ease-out forwards}@keyframes fill{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
-<div id="ld"><svg viewBox="0 0 200 120" aria-hidden="true"><circle class="lsun" cx="160" cy="40" r="12"/><path class="pt" d="M10 100 L55 55 L85 85 L125 30 L190 100"/><path class="pin" d="M125 30 c-8-10-8-20 0-20 s8 10 0 20z"/></svg><div class="lt">צידה לדרך</div><div class="lb"><i></i></div></div>
+<div id="ld"><div class="lt">צידה לדרך</div><div class="lb"><i></i></div></div>
 <div id="app"></div>
 <div id="mapwrap" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -138,8 +118,13 @@ body{font-family:Rubik,Heebo,sans-serif}h1,h2,h3,.logo,.lt{font-family:Rubik,Hee
 <script>
 
 const THEME={scene:'forest'};
-const EM={w:'💧',l:'🥾',v:'🌄',p:'🧺',c:'💞',k:'🎈','t:park':'🌳','t:holy':'🕍','t:beach':'🏖️','t:attraction':'🎡','t:food':'🍽️'};
-const TI={'מים':'💧','ילדים':'🎈','זוגי':'💞','נוף':'🌄','פיקניק':'🧺','הליכה':'🥾','פינת חמד':'💎','כמו באירופה':'🏔️','מעיין':'⛲','מפל':'🌊','חוף':'🏖️','צל':'🌳','חניה':'🅿️','נגיש לעגלות':'🛒','אופניים':'🚲','חורף':'❄️','קיץ':'☀️','כשר':'✅','חלבי':'🧀','בשרי':'🥩','עם גינה':'🌿','מתאים לילדים':'🎈','בתשלום':'🎟️','חינם':'🆓'};
+const IC={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',chev:'<path d="m6 9 6 6 6-6"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M9 15h.01M15 15h.01M12 12h.01"/>',cloud:'<path d="M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.7 1.2A3.4 3.4 0 0 1 17 18z"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',check:'<path d="m5 12 5 5 9-10"/>',home:'<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',map:'<path d="m9 5-5 2v12l5-2 6 2 5-2V5l-5 2z"/><path d="M9 5v12M15 7v12"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',mountain:'<path d="m3 19 6-11 4 7 3-4 5 8z"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-7 10-9"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',trees:'<circle cx="9" cy="9" r="4"/><circle cx="16" cy="11" r="3.5"/><path d="M9 13v7M16 14.5V20"/>',landmark:'<path d="M3 10 12 4l9 6z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',waves:'<path d="M3 9c2 0 2-1.5 4.5-1.5S10 9 12 9s2.5-1.5 4.5-1.5S19 9 21 9M3 14c2 0 2-1.5 4.5-1.5S10 14 12 14s2.5-1.5 4.5-1.5S19 14 21 14M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19"/>',ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10"/>',utensils:'<path d="M7 4v7M5 4v4a2 2 0 0 0 4 0V4M7 11v9M17 4c-2 2-2.5 5-2.5 8H17v8"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'};
+const ico=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+const TYI={water:'drop',green:'leaf',view:'mountain',sea:'waves',desert:'sun',park:'trees',holy:'landmark',beach:'waves',attraction:'ticket',food:'utensils'};
+const CI={w:'drop',l:'route',v:'mountain',p:'leaf',c:'heart',k:'smile','t:park':'trees','t:holy':'landmark','t:beach':'waves','t:attraction':'ticket','t:food':'utensils'};
+const EM=Object.fromEntries(Object.entries(CI).map(([k,v])=>[k,ico(v)]));
+const media=p=>`${art(p.t)}${p.img?`<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${p.img}" onerror="this.remove()">`:''}`;
+const TI={};
 const th=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;return h};
 const WV='<path d="M-40 Y q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>';
 function scene(k){const st=Array.from({length:44},(_,i)=>`<circle class="tw" style="animation-delay:${(i%7)*.4}s" cx="${(i*97)%400}" cy="${(i*53)%300}" r="${i%5?1:1.8}" fill="#fff"/>`).join('');
@@ -150,7 +135,7 @@ desert:`<defs><linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="
 night:`<defs><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1128"/><stop offset=".6" stop-color="#1B2A5A"/><stop offset="1" stop-color="#3C3F7A"/></linearGradient></defs><rect width="400" height="600" fill="url(#sn)"/>${st}<circle class="sun" cx="300" cy="150" r="34" fill="#FFF6D6"/><circle cx="300" cy="150" r="52" fill="#FFF6D6" opacity=".12"/><path d="M0 420 L80 340 L150 410 L240 320 L330 410 L400 360 V600 H0Z" fill="#101B45"/><path d="M0 500 L70 440 L140 500 L230 430 L320 500 L400 450 V600 H0Z" fill="#070D24"/><path d="M150 560 L190 490 L230 560Z" fill="#E8A33D"/><circle class="tw" cx="262" cy="552" r="9" fill="#FFB347"/>`};
 return X[k]||X.forest}
 function bgHtml(ph){const b=D.bg||THEME.scene;if(b==='photo'&&ph)return `<img class="hbg" referrerpolicy="no-referrer" alt="" src="${ph.img}" onerror="this.remove()">`;return `<div class="hv0"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene(b==='photo'?THEME.scene:b)}</svg></div>`}
-function bgChoices(ph){return [['forest','🌲 יער'],['sunset','🌅 שקיעה'],['desert','🏜️ מדבר'],['night','🌙 לילה']].concat(ph?[['photo','📷 תמונה']]:[]).map(([v,t])=>`<button class="c gb" data-a="bgset" data-v="${v}">${t}</button>`).join('')}
+function bgChoices(ph){return ''}
 const rmL=()=>document.getElementById('ld')&&document.getElementById('ld').classList.add('x');
 addEventListener('load',()=>setTimeout(rmL,1500));setTimeout(rmL,4500);
 
@@ -163,8 +148,6 @@ let SLT=null;
 function slides(){const ph=P.filter(p=>p.img).slice(0,5);return ph.length?ph.map(p=>({img:p.img,n:p.n,a:p.a})):['forest','sunset','night'].map(s=>({sc:s,n:'',a:''}))}
 
 function fx(){}
-document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card:not(.catc)');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-4px)'});
-document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card');if(c)c.style.transform=''});
 
 let P=[
 {n:'עין חמד (מעיין האמה)',lat:31.797,lon:35.118,a:'הרי ירושלים',m:40,t:'water',w:1,k:1,c:1,p:1,l:1,e:1,d:'2-3 שעות',s:'מעיין קטן ונעים בין עצים, עם בריכה ומשטחי פיקניק. מתאים לטיול קצר עם ילדים.',tip:'להביא סנדלי מים ולהגיע מוקדם בסוף שבוע.',gem:1},
@@ -206,31 +189,34 @@ tbusy=0;if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))draw();if(o!==
 const leg=(a,b)=>a.lat&&b.lat?eta(km(a.lat,a.lon,b.lat,b.lon)):20;
 function route(list){let cur=OG,left=list.slice(),out=[];while(left.length){let bi=0,bm=1e9;left.forEach((p,x)=>{const m=cur===OG?mins(p):leg(cur,p);if(m<bm){bm=m;bi=x}});const p=left.splice(bi,1)[0];out.push([p,bm,cur===OG]);cur=p}return{out,back:out.length?mins(cur):0}}
 const allTags=()=>{const m={};P.forEach(p=>p.tg.forEach(t=>m[t]=(m[t]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
-const tagChips=a=>`<div class="ch">${allTags().map(t=>`<button class="c" data-a="${a}" data-v="${t}" aria-pressed="${S.tag===t}">${t}</button>`).join('')}</div>`;
-const seaChips=()=>`<div class="ch">${[['','כל השנה'],['winter','❄️ חורף'],['summer','☀️ קיץ']].map(([v,t])=>`<button class="c" data-a="sea" data-v="${v}" aria-pressed="${(S.sea||'')===v}">${t}</button>`).join('')}</div>`;
-const ogBtn=()=>`<button class="c og" data-a="og">📍 יוצאים מ: ${E(OG.n)} · שינוי</button>`;
-function art(t){const c={water:['#CFE3EA','#3E7C99'],green:['#D8E8C9','#2D6A4F'],view:['#E9DDB8','#6B8F71'],desert:['#F3DDB0','#C58A4A'],sea:['#CFE8F0','#2B7A9B'],park:['#D8EBC4','#3C8D40'],holy:['#EFE3C8','#8A6D3B'],beach:['#FBE8C0','#2B9AB5'],attraction:['#F9D5E5','#B4306A'],food:['#FDE6C2','#B45309']}[t]||['#D8E8C9','#2D6A4F'];
-return `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="300" height="130" fill="url(#g${t})"/><circle cx="240" cy="34" r="16" fill="#C9A24B" opacity=".9"/><path d="M0 100 L60 55 L110 90 L170 40 L240 95 L300 70 V130 H0Z" fill="${c[1]}" opacity=".55"/><path d="M0 112 Q75 92 150 112 T300 108 V130 H0Z" fill="${c[1]}"/></svg>`}
+const tagChips=(a,n)=>`<div class="ch">${allTags().slice(0,n||99).map(t=>`<button class="c" data-a="${a}" data-v="${t}" aria-pressed="${S.tag===t}">${t}</button>`).join('')}</div>`;
+const seaChips=()=>`<div class="seg" role="group" aria-label="עונה">${[['','כל השנה'],['winter','חורף'],['summer','קיץ']].map(([v,t])=>`<button class="sg" data-a="sea" data-v="${v}" aria-pressed="${(S.sea||'')===v}">${t}</button>`).join('')}</div>`;
+const ogBtn=()=>`<button class="loc" data-a="og">${ico('pin')}<span>יוצאים מ: ${E(OG.n)}</span>${ico('chev')}</button>`;
+function art(t){return `<div class="ph">${ico(TYI[t]||'leaf')}</div>`}
 function hits(){return P.map((p,i)=>[p,i]).filter(([p])=>{
 if(S.sea&&(p.sea||'all')!=='all'&&p.sea!==S.sea)return false;if(S.who==='kids'&&!p.k)return false;if(S.who==='couple'&&!p.c)return false;
 if(S.want&&!p[S.want])return false;if(S.far&&mins(p)>+S.far)return false;if(S.tag&&!p.tg.includes(S.tag))return false;
 if(S.q&&!(p.n+p.a+p.s+p.tg.join(' ')).includes(S.q))return false;return true})}
 const lvl=e=>['','קל','בינוני','מאתגר'][e];
-const tgs=(p,n)=>p.tg.slice(0,n||99).map(t=>`<span class="tg${t==='פינת חמד'||t==='כמו באירופה'?' gd':''}">${t}</span>`).join('');
-function card(p,i,d){return `<div class="card" style="animation-delay:${d*40}ms" data-a="open" data-i="${i}"><button class="hb" data-a="fav" data-i="${i}" aria-pressed="${has('fav',i)}" aria-label="שמור למועדפים">♥</button><div class="pic">${art(p.t)}${p.img?`<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${p.img}" onerror="this.remove()">`:''}</div><div class="b"><h3>${p.n}</h3><div class="mut">${p.a} · כ-${mins(p)} דק׳ נסיעה</div>${tgs(p,4)}${has('seen',i)?'<span class="tg">ביקרנו ✓</span>':''}</div></div>`}
+const tgs=(p,n)=>p.tg.slice(0,n||99).map(t=>`<span class="tg">${t}</span>`).join('');
+function card(p,i,d){return `<article class="card" data-a="open" data-i="${i}"><div class="pic">${media(p)}<button class="hb" data-a="fav" data-i="${i}" aria-pressed="${has('fav',i)}" aria-label="שמור למועדפים">${ico('heart')}</button></div><div class="b"><h3>${p.n}</h3><div class="mut">${p.a} · כ-${mins(p)} דק׳ נסיעה</div><div class="tgs">${tgs(p,2)}${has('seen',i)?'<span class="tg">ביקרנו כאן</span>':''}</div></div></article>`}
 function chips(k){return `<div class="ch">${Q[k].map(([v,t])=>`<button class="c" data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join('')}</div>`}
 function guide(){const h=hits(),d=new Date().getDay(),g=d===5?'סוף שבוע מתחיל':d===6?'שבת של טיול':'יש לכם יום פנוי';
-return `<header class="hero"><div class="w"><div class="logo"><span>צידה לדרך<i></i></span><button class="c" data-a="theme" style="background:rgba(255,255,255,.18);border-color:transparent;color:#fff">מצב כהה/בהיר</button></div><h1>${g}? בואו נמצא לכם מקום</h1><div>ענו על כמה שאלות קטנות, ואנחנו נעשה את השאר.</div></div></header>
+return `<header class="hero"><div class="w"><h1>${g}? בואו נמצא לכם מקום</h1><p>ענו על כמה שאלות קטנות, ואנחנו נעשה את השאר.</p></div></header>
 <main class="w"><div class="q"><h3>מי יוצא לטייל?</h3>${chips('who')}<h3>מה מתחשק לכם?</h3>${chips('want')}<h3>כמה רחוק מוכנים לנסוע?</h3>${chips('far')}${ogBtn()}<h3>תגית מסוימת? (לא חובה)</h3>${tagChips('tag')}<h3>עונה</h3>${seaChips()}</div>
 <div class="row"><button class="go" data-a="surprise">תפתיע אותי</button><span class="mut">${h.length?'נמצאו '+h.length+' רעיונות בשבילכם':'אין התאמה מדויקת, נסו להרחיב קצת'}</span></div>
 <div class="grid">${h.map(([p,i],x)=>card(p,i,x)).join('')}</div>
 <p class="mut" style="margin-top:28px">זמני הנסיעה הם הערכה, ושעות פתיחה ומחירים כדאי לבדוק באתר המקום או רשות הטבע והגנים לפני היציאה.</p></main>`}
-function home(){const f=P[DAY()],fi=P.indexOf(f);const FL2=P.map((p,i)=>[p,i]).filter(([p])=>!S.sea||(p.sea||'all')==='all'||p.sea===S.sea),HN=S.hn||12,L=FL2.slice(0,HN).map(([p,i],x)=>card(p,i,x)).join('')+(FL2.length>HN?'<div class="row" style="justify-content:center;grid-column:1/-1"><button class="c" data-a="more">הצג עוד ('+(FL2.length-HN)+')</button></div>':'');
-return `<div class="aur"><i></i><i></i><i></i></div><header class="w ah"><div class="logo"><span>צידה לדרך<i></i></span></div><h1 class="grad">הטיול הבא שלכם<br>מחכה כאן</h1><p>מעיינות, נחלים, חופים ותצפיות. בחרו וצאו לדרך.</p><div class="sbx"><input id="hq" type="search" class="glass" placeholder="חפשו יעד, אזור או תגית" aria-label="חיפוש"><button class="sbt" data-a="hqgo" aria-label="חיפוש">🔍</button></div>${ogBtn()}<div style="margin-top:10px">${seaChips()}</div>${wxBanner()}</header>
-<main class="w"><div class="bento"><div class="bt big" data-a="open" data-i="${fi}">${f.img?`<img src="${f.img}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:`<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene('sunset')}</svg>`}<div class="btx"><span class="m">מקום היום</span><h2>${f.n}</h2><span>${f.a} · כ-${mins(f)} דק׳ נסיעה</span></div></div>
-<div class="bt" data-a="tab" data-v="guide"><div class="ci spin1">🧭</div><h3>מצאו לי מקום</h3></div><div class="bt" data-a="surprise"><div class="ci dice">🎲</div><h3>תפתיע אותי</h3></div><div class="bt" data-a="tab" data-v="map"><div class="ci">🗺️</div><h3>המפה</h3></div><div class="bt" data-a="tab" data-v="mine"><div class="ci">⭐</div><h3>יום טיול</h3></div></div>
-<h2 class="t rv">קטגוריות</h2><div class="orbs">${CATS.map(([k,t],x)=>`<div class="orb rv" style="animation-delay:${x*-.7}s" data-a="cat" data-v="${k}"><span>${EM[k]}</span><b>${t}</b></div>`).join('')}</div>
-<h2 class="t rv">לפי תגיות</h2>${tagChips('tagall')}<h2 class="t rv">כל היעדים</h2><div class="grid">${L}</div></main>`}
+function home(){const f=P[DAY()],fi=P.indexOf(f);
+const FL2=P.map((p,i)=>[p,i]).filter(([p])=>!S.sea||(p.sea||'all')==='all'||p.sea===S.sea),HN=S.hn||12,L=FL2.slice(0,HN).map(([p,i],x)=>card(p,i,x)).join('')+(FL2.length>HN?'<div class="more"><button class="lnk" data-a="more">הצג עוד ('+(FL2.length-HN)+')</button></div>':'');
+return `<header class="hero"><div class="w"><div class="bar"><span class="brand">${ico('leaf')}צידה לדרך</span><button class="icb" data-a="theme" aria-label="מצב כהה או בהיר">${ico('moon')}</button></div>
+<h1>הטיול הבא שלכם מתחיל כאן</h1><p>מעיינות, נחלים, חופים ותצפיות ברחבי הארץ. בחרו יעד וצאו לדרך.</p>
+<div class="search"><input id="hq" type="search" placeholder="חפשו יעד, אזור או תגית" aria-label="חיפוש"><button class="go" data-a="hqgo" aria-label="חיפוש">${ico('search')}</button></div>
+<div class="meta">${ogBtn()}<button class="lnk" data-a="surprise">${ico('dice')}<span>תפתיע אותי</span></button></div>${seaChips()}<div>${wxBanner()}</div></div></header>
+<main class="w"><section class="sec rv"><div class="sh2"><h2>מקום היום</h2></div><article class="feat" data-a="open" data-i="${fi}"><div class="pic">${media(f)}</div><div class="ftx"><span class="eyebrow">מומלץ להיום</span><h3>${f.n}</h3><p class="mut">${f.a} · כ-${mins(f)} דק׳ נסיעה · ${f.d}</p><div class="tgs">${tgs(f,3)}</div></div></article></section>
+<section class="sec rv"><div class="sh2"><h2>קטגוריות</h2></div><div class="cats">${CATS.map(([k,t])=>`<button class="cat" data-a="cat" data-v="${k}"><i>${EM[k]}</i><span>${t}</span></button>`).join('')}</div></section>
+<section class="sec"><div class="sh2"><h2>כל היעדים</h2><button class="lnk" data-a="tab" data-v="all">לכל המקומות</button></div><div class="tags">${tagChips('tagall',10)}</div><div class="grid">${L}</div></section>
+<p class="note">זמני הנסיעה הם הערכה. שעות פתיחה ומחירים כדאי לבדוק באתר המקום לפני היציאה.</p></main>`}
 function mapPage(){return `<main class="w"><h2 class="t" style="padding-top:22px">מפת המקומות</h2><div class="gl"></div><div class="ch" style="margin-bottom:12px">${[['','הכול'],['w','מים'],['v','נוף'],['k','ילדים'],['c','זוגי'],['p','פיקניק'],['l','הליכה'],['t:park','פארקים'],['t:holy','מקומות קדושים'],['t:beach','חופים'],['t:attraction','אטרקציות'],['t:food','אוכל ומסעדות']].map(([v,t])=>`<button class="c" data-a="mf" data-v="${v}" aria-pressed="${(S.mf||'')===v}">${t}</button>`).join('')}<button class="c" data-a="loc">המיקום שלי</button></div></main>`}
 let MAP=null,LAYER=null,ME=null;
 function syncMap(){const w=document.getElementById('mapwrap');if(S.tab!=='map'||typeof L==='undefined'){w.hidden=true;return}
@@ -239,33 +225,34 @@ MAP.invalidateSize();LAYER.clearLayers();const pts=[];
 P.forEach((p,i)=>{if(!p.lat||!p.lon||(S.mf&&!catOk(p,S.mf)))return;pts.push([p.lat,p.lon]);const d=document.createElement('div');d.innerHTML='<b>'+p.n+'</b><br><span>'+p.a+'</span><br>';const b=document.createElement('button');b.textContent='לדף המקום';b.style.cssText='margin-top:6px;padding:6px 12px;border:0;border-radius:999px;background:#1F4D3A;color:#fff;cursor:pointer';b.onclick=()=>{S.open=i;draw()};d.append(b);L.marker([p.lat,p.lon]).addTo(LAYER).bindPopup(d)});
 if(pts.length&&!S.fitted){MAP.fitBounds(pts,{padding:[30,30],maxZoom:11});S.fitted=1}}
 function locate(){if(!navigator.geolocation||!MAP)return;navigator.geolocation.getCurrentPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];if(ME)ME.remove();ME=L.circleMarker(ll,{radius:9}).addTo(MAP);MAP.setView(ll,11)},()=>{})}
-function all(){return `<main class="w"><h2 class="t" style="padding-top:22px">כל המקומות</h2><div class="gl"></div>${(S.cat||S.tag)?'<button class="c" data-a="cat" data-v="" style="margin-bottom:12px">הצג הכל ✕</button>':''}<div class="sbx"><input type="search" id="sq" placeholder="חפשו מקום, אזור או תגית" value="${E(S.q)}" aria-label="חיפוש"><button class="sbt" data-a="sqgo" aria-label="חיפוש">🔍</button></div><div style="margin-top:12px">${tagChips('tag')}</div><div style="margin-top:10px">${seaChips()}</div>${ogBtn()}<div class="grid" style="margin-top:16px">${P.map((p,i)=>[p,i]).filter(([p])=>(!S.q||(p.n+p.a+p.s+p.tg.join(' ')).includes(S.q))&&(!S.cat||catOk(p,S.cat))&&(!S.tag||p.tg.includes(S.tag))&&(!S.sea||(p.sea||'all')==='all'||p.sea===S.sea)).map(([p,i],x)=>card(p,i,x)).join('')}</div></main>`}
+function all(){return `<main class="w"><h2 class="t" style="padding-top:22px">כל המקומות</h2><div class="gl"></div>${(S.cat||S.tag)?'<button class="c" data-a="cat" data-v="" style="margin-bottom:12px">הצג הכל</button>':''}<div class="sbx"><input type="search" id="sq" placeholder="חפשו מקום, אזור או תגית" value="${E(S.q)}" aria-label="חיפוש"><button class="sbt" data-a="sqgo" aria-label="חיפוש">${ico('search')}</button></div><div style="margin-top:12px">${tagChips('tag')}</div><div style="margin-top:10px">${seaChips()}</div>${ogBtn()}<div class="grid" style="margin-top:16px">${P.map((p,i)=>[p,i]).filter(([p])=>(!S.q||(p.n+p.a+p.s+p.tg.join(' ')).includes(S.q))&&(!S.cat||catOk(p,S.cat))&&(!S.tag||p.tg.includes(S.tag))&&(!S.sea||(p.sea||'all')==='all'||p.sea===S.sea)).map(([p,i],x)=>card(p,i,x)).join('')}</div></main>`}
 const WX={},WXP={};let WXH=null;
 const wxAdv=w=>w.rn>=50?'צפוי גשם, כדאי לבחור אטרקציה או מקום מקורה':w.mx>=32?'חם מאוד, עדיף מקום עם מים וצל':w.mx<=13?'קריר, כדאי ללבוש שכבות':'מזג אוויר נוח לטיול';
 async function wxGet(lat,lon){const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3');const j=await r.json(),d=j.daily;return{mx:Math.round(d.temperature_2m_max[1]),mn:Math.round(d.temperature_2m_min[1]),rn:d.precipitation_probability_max[1]||0}}
 function wxHtml(p){if(WX[p.id])return WX[p.id];if(p.lat&&p.lon&&!WXP[p.id]){WXP[p.id]=1;wxGet(p.lat,p.lon).then(w=>{WX[p.id]='<div class="tg gd" style="margin:8px 0">מחר שם: '+w.mx+'°/'+w.mn+'°, גשם '+w.rn+'%. '+wxAdv(w)+'</div>';if(S.open!==null&&P[S.open]&&P[S.open].id===p.id)draw()}).catch(()=>{})}return ''}
 async function refreshWx(){try{WXH=await wxGet(OG.lat,OG.lon);draw()}catch(e){}}
-function wxBanner(){if(!WXH)return '';const w=WXH,rain=w.rn>=50,hot=w.mx>=31;const msg=rain?'מחר צפוי גשם ('+w.rn+'%). אולי אטרקציה או מסעדה?':hot?'מחר חם ('+w.mx+'°). חם מדי? הנה מקומות עם מים':'מחר נעים ('+w.mx+'°). יום מצוין לטיול';const at=rain?'data-a="cat" data-v="t:attraction"':hot?'data-a="tagall" data-v="מים"':'data-a="tab" data-v="guide"';return '<div class="wxb" '+at+'>⛅ '+msg+' ›</div>'}
+function wxBanner(){if(!WXH)return '';const w=WXH,rain=w.rn>=50,hot=w.mx>=31;const msg=rain?'מחר צפוי גשם ('+w.rn+'%). אולי אטרקציה או מסעדה?':hot?'מחר חם ('+w.mx+'°). חם מדי? הנה מקומות עם מים':'מחר נעים ('+w.mx+'°). יום מצוין לטיול';const at=rain?'data-a="cat" data-v="t:attraction"':hot?'data-a="tagall" data-v="מים"':'data-a="tab" data-v="guide"';return '<button class="wx" '+at+'>'+ico('cloud')+'<span>'+msg+'</span></button>'}
 function stayMin(p){const d=p.d||'';if(/חצי יום/.test(d))return 240;const n=(d.match(/\d+(\.\d+)?/g)||[]).map(Number);return n.length?Math.round(n.reduce((a,b)=>a+b,0)/n.length*60):120}
 const hm=t=>{t=Math.round(t)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 function mine(){const f=P.map((p,i)=>[p,i]).filter(([p])=>D.fav.includes(p.id));let tl='';
 if(f.length){const R=route(f.map(x=>x[0])),hh=(S.start||'09:00').split(':').map(Number);let t=hh[0]*60+hh[1],meal=false,items='',tot=0;
 R.out.forEach(([p,m,first])=>{t+=m;tot+=m;const a=t;t+=stayMin(p);items+=`<div><b>${p.n}</b><div class="mut">${hm(a)}–${hm(t)} · נסיעה כ-${m} דק׳ ${first?'מ'+E(OG.n):'מהמקום הקודם'}</div></div>`;
-if(!meal&&t>=690&&t<=960&&p.lat){const fd=P.filter(q=>q.t==='food'&&!D.fav.includes(q.id)&&q.lat).sort((u,v)=>km(p.lat,p.lon,u.lat,u.lon)-km(p.lat,p.lon,v.lat,v.lon))[0];if(fd){meal=true;const g=leg(p,fd);t+=g+60;tot+=g;items+=`<div><b>🍽️ ארוחה: ${fd.n}</b><div class="mut">עד ${hm(t)} · נסיעה כ-${g} דק׳ · ${fd.a}</div></div>`}}});
+if(!meal&&t>=690&&t<=960&&p.lat){const fd=P.filter(q=>q.t==='food'&&!D.fav.includes(q.id)&&q.lat).sort((u,v)=>km(p.lat,p.lon,u.lat,u.lon)-km(p.lat,p.lon,v.lat,v.lon))[0];if(fd){meal=true;const g=leg(p,fd);t+=g+60;tot+=g;items+=`<div><b>ארוחה: ${fd.n}</b><div class="mut">עד ${hm(t)} · נסיעה כ-${g} דק׳ · ${fd.a}</div></div>`}}});
 t+=R.back;tot+=R.back;items+=`<div><b>חזרה הביתה</b><div class="mut">${hm(t)} · נסיעה כ-${R.back} דק׳</div></div>`;
 tl=`<h2 class="t">היום המושלם שלכם</h2><div class="gl"></div><div class="row"><label for="st">יוצאים ב-</label><input type="time" id="st" value="${S.start||'09:00'}" style="width:auto;padding:8px;border-radius:12px;border:2px solid var(--soft);background:var(--card);color:var(--tx)"></div><p class="mut">מסלול קצר מ${E(OG.n)} ובחזרה. סך הכל נסיעה: כ-${tot} דק׳.</p><div class="tl">${items}</div><a class="lk l1" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('התוכנית שלנו לטיול: '+R.out.map(x=>x[0].n.replace(/&amp;/g,'&')).join(' ← '))}">שיתוף בוואטסאפ</a>`}
 const sn=P.filter(p=>D.seen.includes(p.id));
-return `<main class="w"><h2 class="t" style="padding-top:22px">המועדפים שלי</h2><div class="gl"></div>${ogBtn()}${f.length?`<div class="grid" style="margin-top:14px">${f.map(([p,i],x)=>card(p,i,x)).join('')}</div>`:'<p>עוד לא שמרתם כלום. לחצו על הלב בכל כרטיס, ואנחנו נבנה מזה יום טיול.</p>'}${tl}<h2 class="t">יומן הטיולים</h2><div class="gl"></div>${sn.length?`<p>ביקרתם ב-${sn.length} מקומות מתוך ${P.length}. ${sn.length===P.length?'הגעתם לכולם!':'ממשיכים!'}</p>`+sn.map(p=>`<span class="tg">${p.n} ✓</span>`).join(''):'<p>סמנו "ביקרנו כאן" בדף מקום, והיומן יתמלא.</p>'}</main>`}
-function ogModal(){return `<div class="md" data-a="ogx"><div class="sh" data-stop="1" role="dialog" aria-label="נקודת יציאה"><div class="b"><h2 style="font-size:26px">מאיפה יוצאים?</h2><p class="mut">זמני הנסיעה יחושבו מהנקודה שתבחרו (הערכה).</p><div class="ch">${O.map(o=>`<button class="c" data-a="ogcity" data-v="${o[0]}" aria-pressed="${OG.id===o[0]}">${o[1]}</button>`).join('')}<button class="c" data-a="ogme">📍 המיקום שלי</button></div><h3 style="margin:16px 0 6px;font-size:18px">או כתובת אחרת</h3><div class="sbx"><input id="ogq" type="search" placeholder="עיר, שכונה או כתובת" aria-label="כתובת" value="${E(S.ogv)}"><button class="sbt" data-a="ogqgo" aria-label="חיפוש">🔍</button></div><div class="ch" style="margin-top:10px">${S.ogr.map((r,x)=>`<button class="c" data-a="ogset" data-i="${x}">${E(r.display_name.split(',').slice(0,3).join(','))}</button>`).join('')}</div>${S.ogm?`<p class="mut">${S.ogm}</p>`:''}<div class="row"><button class="c" data-a="ogx">סגירה</button></div></div></div></div>`}
+return `<main class="w"><h2 class="t" style="padding-top:22px">המועדפים שלי</h2><div class="gl"></div>${ogBtn()}${f.length?`<div class="grid" style="margin-top:14px">${f.map(([p,i],x)=>card(p,i,x)).join('')}</div>`:'<p>עוד לא שמרתם כלום. לחצו על הלב בכל כרטיס, ואנחנו נבנה מזה יום טיול.</p>'}${tl}<h2 class="t">יומן הטיולים</h2><div class="gl"></div>${sn.length?`<p>ביקרתם ב-${sn.length} מקומות מתוך ${P.length}. ${sn.length===P.length?'הגעתם לכולם!':'ממשיכים!'}</p>`+sn.map(p=>`<span class="tg">${p.n}</span>`).join(''):'<p>סמנו "ביקרנו כאן" בדף מקום, והיומן יתמלא.</p>'}</main>`}
+function ogModal(){return `<div class="md" data-a="ogx"><div class="sh" data-stop="1" role="dialog" aria-label="נקודת יציאה"><div class="b"><h2 style="font-size:26px">מאיפה יוצאים?</h2><p class="mut">זמני הנסיעה יחושבו מהנקודה שתבחרו (הערכה).</p><div class="ch">${O.map(o=>`<button class="c" data-a="ogcity" data-v="${o[0]}" aria-pressed="${OG.id===o[0]}">${o[1]}</button>`).join('')}<button class="c" data-a="ogme">${ico('pin')}<span>המיקום שלי</span></button></div><h3 style="margin:16px 0 6px;font-size:18px">או כתובת אחרת</h3><div class="sbx"><input id="ogq" type="search" placeholder="עיר, שכונה או כתובת" aria-label="כתובת" value="${E(S.ogv)}"><button class="sbt" data-a="ogqgo" aria-label="חיפוש">${ico('search')}</button></div><div class="ch" style="margin-top:10px">${S.ogr.map((r,x)=>`<button class="c" data-a="ogset" data-i="${x}">${E(r.display_name.split(',').slice(0,3).join(','))}</button>`).join('')}</div>${S.ogm?`<p class="mut">${S.ogm}</p>`:''}<div class="row"><button class="c" data-a="ogx">סגירה</button></div></div></div></div>`}
 function modal(){if(S.og)return ogModal();if(S.spin!==null)return `<div class="md"><div class="sh" role="dialog" aria-label="מחפשים"><div class="spin">${S.spin}</div></div></div>`;
 if(S.open===null||!P[S.open])return '';const i=S.open,p=P[i],k=p.id,r=D.rate[k]||0,q=encodeURIComponent(p.n+' ישראל'),ll=p.lat&&p.lon?p.lat+','+p.lon:'';
 return `<div class="md" data-a="close"><div class="sh" role="dialog" aria-label="${p.n}" data-stop="1">${p.imgs&&p.imgs.length>1?`<div class="gal">${p.imgs.map(u=>`<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${u}" onerror="this.remove()">`).join('')}</div>`:`<div class="pic big">${art(p.t)}${p.img?`<img referrerpolicy="no-referrer" alt="" src="${p.img}" onerror="this.remove()">`:''}</div>`}${p.cr?`<div class="mut" style="padding:6px 20px 0">צילום: ${p.cr}</div>`:''}<div class="b"><h2 style="font-size:30px">${p.n}</h2><div class="mut">${p.a}</div><div>${tgs(p)}</div>${wxHtml(p)}<p>${p.s}</p><div class="fc"><div><span class="mut">משך</span><b>${p.d}</b></div><div><span class="mut">קושי</span><b>${lvl(p.e)}</b></div><div><span class="mut">נסיעה</span><b>כ-${mins(p)} דק׳</b></div></div>
 <div class="tg gd" style="margin:0 0 12px">טיפ: ${p.tip}</div><div class="row"><a class="lk l1" target="_blank" rel="noopener" href="${ll?'https://waze.com/ul?ll='+ll+'&navigate=yes':'https://waze.com/ul?q='+q+'&navigate=yes'}">נווטו עם Waze</a><a class="lk l2" target="_blank" rel="noopener" href="${ll?'https://www.google.com/maps/dir/?api=1&destination='+ll+'&travelmode=driving':'https://www.google.com/maps/search/?api=1&query='+q}">Google Maps</a>${p.web?`<a class="lk l2" target="_blank" rel="noopener" href="${p.web}">אתר המקום</a>`:''}</div>
-<div class="row"><button class="c" data-a="fav" data-i="${i}" aria-pressed="${has('fav',i)}">♥ מועדף</button><button class="c" data-a="seen" data-i="${i}" aria-pressed="${has('seen',i)}">ביקרנו כאן ✓</button></div>
+<div class="row"><button class="c" data-a="fav" data-i="${i}" aria-pressed="${has('fav',i)}">${ico('heart')}<span>מועדף</span></button><button class="c" data-a="seen" data-i="${i}" aria-pressed="${has('seen',i)}">${ico('check')}<span>ביקרנו כאן</span></button></div>
 <div class="st" aria-label="דירוג אישי">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-i="${i}" data-v="${n}" aria-label="${n} כוכבים">${n<=r?'★':'☆'}</button>`).join('')}</div>
 <textarea id="nt" rows="3" placeholder="הערה אישית: מה אהבתם, מה להביא בפעם הבאה" aria-label="הערה">${(D.notes[k]||'').replace(/</g,'&lt;')}</textarea><div class="row"><button class="c" data-a="close">סגירה</button></div></div></div></div>`}
 function draw(){draw0();syncMap();reveal();fx()}
-function draw0(){const t=S.tab;document.getElementById('app').innerHTML=(t==='home'?home():t==='guide'?guide():t==='all'?all():t==='map'?mapPage():mine())+modal()+`<nav>${[['home','בית'],['guide','מצא לי'],['all','כל המקומות'],['map','מפה'],['mine','המועדפים']].map(([k,l])=>`<button data-a="tab" data-v="${k}" ${t===k?'aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
+const NI={home:'home',guide:'compass',all:'grid',map:'map',mine:'heart'};
+function draw0(){const t=S.tab;document.getElementById('app').innerHTML=(t==='home'?home():t==='guide'?guide():t==='all'?all():t==='map'?mapPage():mine())+modal()+`<nav><span class="nb">צידה לדרך</span>${[['home','בית'],['guide','מצא לי'],['all','כל המקומות'],['map','מפה'],['mine','המועדפים']].map(([k,l])=>`<button data-a="tab" data-v="${k}" ${t===k?'aria-current="page"':''}>${ico(NI[k])}<span>${l}</span></button>`).join('')}</nav>`;
 const s=document.getElementById('sq');if(s){s.oninput=e=>{S.q=e.target.value;const pos=e.target.selectionStart;draw();const n=document.getElementById('sq');n.focus();n.setSelectionRange(pos,pos)}}
 const hq=document.getElementById('hq');if(hq)hq.onkeydown=e=>{if(e.key==='Enter'){S.q=hq.value;S.cat=null;S.tag=null;S.tab='all';draw()}};
 const n=document.getElementById('nt');if(n)n.oninput=e=>{if(P[S.open]){D.notes[P[S.open].id]=e.target.value;save()}};
